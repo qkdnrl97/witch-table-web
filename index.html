@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="마녀의 식탁 · AI 레시피 가이드" />
-<meta property="og:description" content="내 냉장고 재료 맞춤 AI 레시피와 영양·칼로리 계산 건강 괴식 커뮤니티" />
-<title>마녀의 식탁</title>
+<meta property="og:title" content="마녀의 키친 · AI 레시피 가이드" />
+<meta property="og:description" content="가성비 카피 레시피, 내 냉장고 맞춤 AI 레시피, 장바구니와 건강 괴식 커뮤니티" />
+<title>마녀의 키친</title>
 <style>
   :root {
     --bg-app: #faead7;
@@ -1012,6 +1012,227 @@
     background: #914424;
     transition: width 0.25s linear;
   }
+
+  /* 큰 글씨 모드 */
+  #appShell.largeText .bodyText,
+  #appShell.largeText .stepText {
+    font-size: 14.5px;
+    line-height: 1.58;
+  }
+  #appShell.largeText .recListTitle,
+  #appShell.largeText .pantryName {
+    font-size: 16px;
+  }
+  #appShell.largeText .recListSub {
+    font-size: 13px;
+  }
+
+  /* 카피 레시피 카드 */
+  .copyCard {
+    background: var(--surface-card);
+    border: 1px solid var(--border-warm);
+    border-radius: 14px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .priceCompare {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    background: #fff8ee;
+    border: 1px solid #ead1b8;
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .priceOrig {
+    color: #9c7a6b;
+    text-decoration: line-through;
+  }
+  .priceCopy {
+    color: var(--accent-brown);
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+  .savingsTag {
+    margin-left: auto;
+    background: #e4eed9;
+    color: #265928;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  /* 레시피 재료 칩 (장바구니 연동) */
+  .ingChipList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .ingChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 9px;
+    padding: 6px 9px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid #e4c6a8;
+    background: #fff9ef;
+    color: var(--ink-main);
+    cursor: pointer;
+  }
+  .ingChip.owned {
+    background: #eef5e6;
+    border-color: #c5dab2;
+    color: #2c5927;
+  }
+  .ingChip.inCart {
+    background: #f5dec3;
+    border-color: #b7774c;
+    color: #6b3317;
+  }
+  .ingTagMini {
+    font-size: 10px;
+    font-weight: 800;
+    opacity: 0.85;
+  }
+
+  /* 알레르기/맞춤 경고 배너 */
+  .allergyWarn {
+    background: #fdeee4;
+    border: 1px solid #e2a484;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #8b3216;
+    line-height: 1.45;
+  }
+
+  /* 장바구니 아이템 */
+  .cartItem {
+    background: var(--surface-card);
+    border: 1px solid var(--border-warm);
+    border-radius: 11px;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .cartItem.checked {
+    background: #f5ebdd;
+    opacity: 0.72;
+  }
+  .cartCheck {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 2px solid var(--accent-brown);
+    background: #fff9ef;
+    color: #fff6e6;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .cartItem.checked .cartCheck {
+    background: var(--accent-brown);
+  }
+  .cartItem.checked .cartName {
+    text-decoration: line-through;
+    color: #8a6c61;
+  }
+  .cartName {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink-main);
+  }
+  .cartSource {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-top: 1px;
+  }
+
+  /* 마이페이지 통계 & 토글 스위치 */
+  .statGrid4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .statCell {
+    background: #fff9f0;
+    border: 1px solid #e6c9ac;
+    border-radius: 10px;
+    padding: 8px 4px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .statNum {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--accent-brown);
+    font-variant-numeric: tabular-nums;
+  }
+  .statLbl {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ink-sub);
+    margin-top: 2px;
+  }
+  .toggleRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid #efdbc4;
+  }
+  .toggleRow:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+  }
+  .toggleSwitch {
+    position: relative;
+    width: 44px;
+    height: 25px;
+    border-radius: 999px;
+    border: none;
+    background: #d7bfa7;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.18s ease;
+  }
+  .toggleSwitch::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #fff9ef;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.22);
+    transition: transform 0.18s ease;
+  }
+  .toggleSwitch.on {
+    background: var(--accent-brown);
+  }
+  .toggleSwitch.on::after {
+    transform: translateX(19px);
+  }
 </style>
 </head>
 <body>
@@ -1023,7 +1244,7 @@
   <!-- ==================== 화면 컨테이너 ==================== -->
   <main id="mainView">
 
-    <!-- 01 · 마녀의 식탁 홈 -->
+    <!-- 01 · 마녀의 키친 홈 -->
     <section id="screen-home" class="screen active">
       <div class="homeHeroWrap">
         <div class="spriteCrop" style="width:100%;height:100%;">
@@ -1050,11 +1271,11 @@
 
         <!-- 4종 바로가기 (피그마 원본 그림 그대로) -->
         <div class="quickGrid4">
-          <button class="quickCard" data-nav="recipe">
+          <button class="quickCard" data-nav="copy">
             <div class="spriteCrop" style="width:43px;height:37px;">
               <img alt="" src="assets/078555517796d211.png" style="height:2007.84%;left:-90.16%;top:-1141.18%;width:2518.03%;" />
             </div>
-            <div class="quickLabel">AI 레시피<br/>추천</div>
+            <div class="quickLabel">카피<br/>레시피</div>
           </button>
 
           <button class="quickCard" data-nav="weird">
@@ -1102,13 +1323,13 @@
           </div>
         </div>
 
-        <!-- 하단 2종 배너 -->
+        <!-- 하단 2종 배너 (장바구니 + 마법 코인) -->
         <div class="homeBannerRow">
-          <button class="homeMiniBanner" data-nav="weird">
-            <div class="miniIconBadge">✦</div>
+          <button class="homeMiniBanner" data-nav="cart">
+            <div class="miniIconBadge">🛒</div>
             <div>
-              <div class="miniTitle">건강 괴식</div>
-              <div class="miniSub">AI로 별난 조합·공유</div>
+              <div class="miniTitle">장바구니</div>
+              <div id="homeCartBannerSub" class="miniSub">장볼 메뉴·재료 저장</div>
             </div>
           </button>
           <button class="homeMiniBanner" data-nav="coin">
@@ -1204,22 +1425,34 @@
           <div class="macroGrid" id="recMacros"></div>
         </div>
 
-        <!-- 재료 -->
+        <!-- 맞춤 알레르기/제외 재료 알림 (MY 설정 연동) -->
+        <div id="recAllergyBanner" class="allergyWarn" style="display:none;"></div>
+
+        <!-- 재료 + 장바구니 담기 -->
         <div class="card">
           <div class="cardHead">
             <div class="cardTitle">재료</div>
             <span id="recIngCount" class="monoMeta">04 ITEMS</span>
           </div>
-          <div id="recIngredients" class="bodyText" style="line-height:1.65;"></div>
+          <div id="recIngredients" class="bodyText" style="line-height:1.55;"></div>
+          <div id="recIngChips" class="ingChipList"></div>
+          <div style="display:flex;gap:7px;margin-top:10px;">
+            <button id="btnAddRecipeToCart" class="btnPrimary" style="flex:1;padding:9px 10px;font-size:12.5px;">🛒 재료 장바구니에 담기</button>
+            <button id="btnGoCartFromRec" class="btnSecondary" style="width:auto;padding:9px 12px;font-size:12.5px;">장바구니</button>
+          </div>
         </div>
 
-        <!-- 만드는 법 -->
+        <!-- 만드는 법 + 선택 타이머 -->
         <div class="card">
           <div class="cardHead">
             <div class="cardTitle">만드는 법</div>
             <span id="recStepCount" class="monoMeta">03 STEPS</span>
           </div>
           <div id="recSteps" style="display:flex;flex-direction:column;gap:6px;"></div>
+          <div id="recTimerBar" style="display:none;margin-top:10px;padding-top:9px;border-top:1px solid #efdbc4;align-items:center;justify-content:space-between;gap:8px;">
+            <span id="recTimerStatus" class="monoMeta" style="font-size:12px;color:var(--accent-brown);">⏱ 조리 타이머 대기 중</span>
+            <button id="btnToggleCookTimer" class="smallAddBtn" style="padding:6px 11px;font-size:12px;">5분 타이머 시작</button>
+          </div>
         </div>
 
         <!-- 저장 & 공유 버튼 -->
@@ -1413,7 +1646,7 @@
           <div style="padding:13px 14px;">
             <div class="pillBadge" style="margin-bottom:6px;">
               <img alt="" src="assets/cb299679a549c32c.svg" width="13" height="13" />
-              <span>마녀의 식탁에서 만든 레시피</span>
+              <span>마녀의 키친에서 만든 레시피</span>
             </div>
             <div id="shareTitle" style="font-family:var(--font-display);font-size:26px;font-weight:800;color:var(--ink-main);line-height:1.15;">버터 단호박 스프</div>
             <p id="shareDesc" class="bodyText" style="margin-top:4px;">팬 하나로 끓이는 부드러운 스프 · 20분 · 2인분</p>
@@ -1501,6 +1734,199 @@
       </div>
     </section>
 
+    <!-- 09 · 카피 레시피 (비싼 음식을 싼 재료로 따라 만들기) -->
+    <section id="screen-copy" class="screen">
+      <div class="pagePad">
+        <div class="cardWarm">
+          <div class="pillBadge" style="margin-bottom:6px;">💸 가성비 미식 연금술</div>
+          <div class="cardTitle" style="font-size:22px;">비싼 음식을 싼 재료로!</div>
+          <p class="bodyText" style="margin-top:4px;">레스토랑·카페 인기 메뉴의 맛과 식감을 저렴한 마트 재료로 90% 가까이 재현하는 AI 카피 레시피예요.</p>
+          <form id="copySearchForm" class="inputRow">
+            <div class="textInputWrap">
+              <input id="copySearchInput" type="text" placeholder="따라할 비싼 요리 입력 (예: 랍스터, 트러플 파스타)" />
+            </div>
+            <button type="submit" class="smallAddBtn" style="background:var(--accent-brown);color:#fff6e6;border:none;">카피!</button>
+          </form>
+          <div class="chipStrip" id="copyFilterChips">
+            <button type="button" class="chipBtn active" data-copy-cat="all">전체</button>
+            <button type="button" class="chipBtn" data-copy-cat="restaurant">레스토랑</button>
+            <button type="button" class="chipBtn" data-copy-cat="seafood">스테이크·해산물</button>
+            <button type="button" class="chipBtn" data-copy-cat="cafe">카페·브런치</button>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="cardTitle">인기 카피 레시피</div>
+          <span id="copyCountMeta" class="monoMeta">05 RECIPES</span>
+        </div>
+
+        <div id="copyRecipeList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </section>
+
+    <!-- 10 · 장바구니 (장볼 메뉴·재료 체크리스트) -->
+    <section id="screen-cart" class="screen">
+      <div class="pagePad">
+        <div class="card">
+          <div class="cardHead">
+            <div class="cardTitle">장볼 재료 · 메뉴</div>
+            <span id="cartCountMeta" class="monoMeta">00 ITEMS</span>
+          </div>
+          <p class="bodyText">레시피에서 필요한 재료를 담거나 직접 추가해 마트에서 체크해 보세요. 장 본 재료는 내 냉장고로 바로 옮길 수 있어요.</p>
+          <form id="cartAddForm" class="inputRow">
+            <div class="textInputWrap">
+              <input id="cartAddInput" type="text" placeholder="장볼 재료 직접 입력 (예: 새송이버섯 2개)" />
+            </div>
+            <button type="submit" class="smallAddBtn">담기</button>
+          </form>
+        </div>
+
+        <div id="cartList" style="display:flex;flex-direction:column;gap:7px;"></div>
+
+        <div id="cartActionBox" class="card" style="display:flex;flex-direction:column;gap:8px;">
+          <button id="btnMoveCheckedToPantry" class="btnPrimary">✓ 장 본(체크한) 재료 내 냉장고로 옮기기</button>
+          <div class="btnRow2">
+            <button id="btnCopyCartList" class="btnSecondary" style="font-size:12.5px;">📋 장보기 목록 복사</button>
+            <button id="btnClearCheckedCart" class="btnSecondary" style="font-size:12.5px;">완료 항목 비우기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · 마이페이지 & 앱 설정 (MY) -->
+    <section id="screen-my" class="screen">
+      <div class="pagePad">
+        <!-- 프로필 & 요약 카드 -->
+        <div class="cardWarm">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <div style="width:46px;height:46px;border-radius:14px;background:#fff4e2;border:1.5px solid var(--border-warm);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🧙‍♀️</div>
+              <div style="min-width:0;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span id="myNicknameText" style="font-family:var(--font-display);font-size:21px;font-weight:800;color:var(--ink-main);">성준</span>
+                  <button id="btnEditNickname" class="chipBtn" style="padding:2px 8px;font-size:10.5px;">변경</button>
+                </div>
+                <div id="myRankText" style="font-size:11.5px;font-weight:700;color:#7e452a;margin-top:1px;">마녀의 키친 수습 셰프</div>
+              </div>
+            </div>
+            <button class="btnPrimary" id="btnMyGoCoin" style="width:auto;padding:8px 11px;font-size:12px;">
+              <span>🪙 <span id="myCoinVal">0</span>코인</span>
+            </button>
+          </div>
+
+          <div class="statGrid4">
+            <div class="statCell" data-nav="fridge">
+              <div id="myStatPantry" class="statNum">4</div>
+              <div class="statLbl">내 냉장고</div>
+            </div>
+            <div class="statCell" data-nav="saved">
+              <div id="myStatSaved" class="statNum">2</div>
+              <div class="statLbl">저장 레시피</div>
+            </div>
+            <div class="statCell" data-nav="cart">
+              <div id="myStatCart" class="statNum">0</div>
+              <div class="statLbl">장바구니</div>
+            </div>
+            <div class="statCell" data-nav="copy">
+              <div id="myStatSavedWon" class="statNum">0원</div>
+              <div class="statLbl">카피 절약액</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 오늘의 무료 AI 이용 현황 & 코인 충전 -->
+        <div class="card">
+          <div class="cardHead">
+            <div class="cardTitle" style="font-size:18px;">AI 이용 현황 & 마법 코인</div>
+            <span class="monoMeta">QUOTA</span>
+          </div>
+          <p id="myQuotaDesc" class="bodyText" style="margin-bottom:9px;">무료 AI 질문 2/2회 · 무료 간단 레시피 2/2개 남음</p>
+          <button class="btnSecondary" data-nav="coin" style="font-size:13px;">🪙 마법 코인 충전소 · 광고 보상 받기</button>
+        </div>
+
+        <!-- 내 맞춤 식단 & 제외 재료(알레르기) -->
+        <div class="card">
+          <div class="cardHead">
+            <div class="cardTitle" style="font-size:18px;">맞춤 식단 & 알레르기 설정</div>
+            <span class="monoMeta">TASTE</span>
+          </div>
+          <div style="font-size:12px;font-weight:700;color:var(--ink-main);">선호 식단 스타일</div>
+          <div id="myDietChips" class="chipStrip" style="margin-bottom:10px;">
+            <button type="button" class="chipBtn" data-diet="균형 식단">균형 식단</button>
+            <button type="button" class="chipBtn" data-diet="다이어트">다이어트</button>
+            <button type="button" class="chipBtn" data-diet="고단백">고단백</button>
+            <button type="button" class="chipBtn" data-diet="저당·혈당">저당·혈당</button>
+            <button type="button" class="chipBtn" data-diet="자취 가성비">자취 가성비</button>
+          </div>
+          <div style="font-size:12px;font-weight:700;color:var(--ink-main);">제외할 재료 · 알레르기 (레시피 열람 시 자동 알림)</div>
+          <div id="myAllergyChips" class="chipStrip">
+            <button type="button" class="chipBtn" data-allergy="우유·유제품">우유·유제품</button>
+            <button type="button" class="chipBtn" data-allergy="견과류">견과류</button>
+            <button type="button" class="chipBtn" data-allergy="갑각류">갑각류</button>
+            <button type="button" class="chipBtn" data-allergy="밀가루">밀가루</button>
+            <button type="button" class="chipBtn" data-allergy="매운맛">매운맛</button>
+          </div>
+        </div>
+
+        <!-- 앱 환경 설정 -->
+        <div class="card">
+          <div class="cardHead">
+            <div class="cardTitle" style="font-size:18px;">앱 설정</div>
+            <span class="monoMeta">SETTINGS</span>
+          </div>
+          <div class="toggleRow">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--ink-main);">장바구니 담을 때 보유 재료 제외</div>
+              <div style="font-size:11px;color:var(--ink-sub);">내 냉장고에 이미 있는 재료는 빼고 장바구니에 담아요</div>
+            </div>
+            <button id="toggleExcludePantry" class="toggleSwitch" aria-label="보유 재료 제외"></button>
+          </div>
+          <div class="toggleRow">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--ink-main);">요리할 때 큰 글씨 모드</div>
+              <div style="font-size:11px;color:var(--ink-sub);">레시피 본문과 조리 순서 글씨를 크게 보여줘요</div>
+            </div>
+            <button id="toggleLargeText" class="toggleSwitch" aria-label="큰 글씨 모드"></button>
+          </div>
+          <div class="toggleRow">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--ink-main);">조리 타이머 도우미 표시</div>
+              <div style="font-size:11px;color:var(--ink-sub);">레시피 조리 순서 아래 원터치 5분 타이머를 켜둬요</div>
+            </div>
+            <button id="toggleCookTimer" class="toggleSwitch" aria-label="조리 타이머"></button>
+          </div>
+        </div>
+
+        <!-- 빠른 메뉴 & 앱 정보 -->
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="cardHead" style="margin-bottom:0;">
+            <div class="cardTitle" style="font-size:18px;">바로가기 & 앱 정보</div>
+            <span class="monoMeta">APP INFO</span>
+          </div>
+          <button class="bannerAction" data-nav="cart">
+            <div class="bannerIconSq">🛒</div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-family:var(--font-display);font-size:15px;font-weight:800;color:var(--ink-main);">내 장바구니</div>
+              <div id="myCartShortcutSub" style="font-size:11.5px;color:var(--ink-sub);">장볼 재료 체크리스트 관리</div>
+            </div>
+            <img alt="" src="assets/981f31625a95563a.svg" width="15" height="15" />
+          </button>
+          <button class="bannerAction" data-nav="copy">
+            <div class="bannerIconSq">💸</div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-family:var(--font-display);font-size:15px;font-weight:800;color:var(--ink-main);">카피 레시피 연구소</div>
+              <div style="font-size:11.5px;color:var(--ink-sub);">비싼 음식 가성비 대체 레시피</div>
+            </div>
+            <img alt="" src="assets/981f31625a95563a.svg" width="15" height="15" />
+          </button>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 2px 2px;font-size:11.5px;color:var(--ink-sub);">
+            <span>마녀의 키친 v1.0.0 · TK퍼포먼스</span>
+            <button id="btnResetTestData" style="border:none;background:transparent;color:#914424;font-size:11.5px;font-weight:700;cursor:pointer;text-decoration:underline;">테스트 데이터 초기화</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ==================== 공통 하단 5탭 네비게이션 ==================== -->
@@ -1522,8 +1948,8 @@
         <div class="navIconPill"><img id="navIconSaved" alt="" src="assets/0286312c6551bd23.svg" width="22" height="22" /></div>
         <span class="navLabel">내 레시피</span>
       </button>
-      <button class="navTab" data-tab="coin">
-        <div class="navIconPill"><img id="navIconCoin" alt="" src="assets/3263c4ca12e38577.svg" width="22" height="22" /></div>
+      <button class="navTab" data-tab="my">
+        <div class="navIconPill"><img id="navIconMy" alt="" src="assets/3263c4ca12e38577.svg" width="22" height="22" /></div>
         <span class="navLabel">MY</span>
       </button>
     </div>
@@ -1918,7 +2344,181 @@
     }
   ];
 
+  const COPYCAT_RECIPES = [
+    {
+      id: 'copy-mushroom-scallop',
+      copyCat: 'seafood',
+      originalDish: '레스토랑 가리비 관자 버터 스테이크',
+      originalPrice: 28000,
+      copyPrice: 2600,
+      savings: 25400,
+      matchRate: 92,
+      keyTrick: '새송이버섯 기둥을 2cm 원통형으로 자르고 격자 칼집을 넣으면 쫄깃한 관자 식감이 살아나요!',
+      title: '새송이 버터 관자 카피 스테이크',
+      subtitle: '28,000원 가리비 관자 스테이크를 새송이버섯으로 2,600원에 92% 재현',
+      category: 'normal',
+      tier: 'simple',
+      badge: '카피 레시피 · 일치도 92%',
+      time: '15분',
+      servings: '1인분',
+      level: '쉬움',
+      kcal: 225,
+      protein: 8,
+      carbs: 15,
+      fat: 14,
+      cost: '2,600원',
+      thumb: 'assets/7c1e7bf66eb1080e.png',
+      shareImg: 'assets/c85852c5121a14f7.png',
+      required: ['새송이버섯', '버터', '간장', '다진 마늘'],
+      ingredientsText: '새송이버섯 2개 · 버터 15g · 간장 1작은술 · 다진 마늘 ½작은술 · 레몬즙 약간',
+      steps: [
+        '새송이버섯 기둥을 2cm 두께 원통형으로 자르고 양면에 격자 칼집을 넣어요.',
+        '중강불 팬에 버터와 마늘을 녹인 뒤 버섯 앞뒤를 노릇하게 2분씩 구워요.',
+        '불을 줄이고 간장 1작은술을 둘러 코팅한 뒤 레몬즙을 살짝 뿌려 완성해요.'
+      ]
+    },
+    {
+      id: 'copy-toowoomba-ramen',
+      copyCat: 'restaurant',
+      originalDish: '아웃백 투움바 파스타',
+      originalPrice: 26900,
+      copyPrice: 3100,
+      savings: 23800,
+      matchRate: 90,
+      keyTrick: '라면사리 전분 + 우유 + 고추장 ½큰술 + 슬라이스 치즈 조합으로 꾸덕한 투움바 소스 완성!',
+      title: '원팬 라면사리 투움바 카피 파스타',
+      subtitle: '26,900원 아웃백 투움바를 우유·치즈·라면사리로 3,100원에 재현',
+      category: 'normal',
+      tier: 'simple',
+      badge: '카피 레시피 · 일치도 90%',
+      time: '12분',
+      servings: '1인분',
+      level: '아주 쉬움',
+      kcal: 540,
+      protein: 19,
+      carbs: 64,
+      fat: 22,
+      cost: '3,100원',
+      thumb: 'assets/7c1e7bf66eb1080e.png',
+      shareImg: 'assets/c85852c5121a14f7.png',
+      required: ['라면사리', '우유', '슬라이스 치즈', '양파', '마늘'],
+      ingredientsText: '라면사리 1개 · 우유 250ml · 슬라이스 치즈 2장 · 양파 ¼개 · 다진 마늘 1작은술 · 고추장 ½큰술 · 후추',
+      steps: [
+        '팬에 식용유를 살짝 두르고 다진 마늘과 채 썬 양파를 2분 볶아요.',
+        '우유 250ml와 고추장 ½큰술을 풀어 끓기 시작하면 라면사리를 넣고 중약불에서 익혀요.',
+        '면이 80% 익으면 슬라이스 치즈 2장과 후추를 넣고 꾸덕하게 졸여 완성해요.'
+      ]
+    },
+    {
+      id: 'copy-truffle-risotto',
+      copyCat: 'restaurant',
+      originalDish: '호텔 트러플 크림 리조또',
+      originalPrice: 32000,
+      copyPrice: 3800,
+      savings: 28200,
+      matchRate: 89,
+      keyTrick: '양송이를 수분 없이 바짝 볶아 감칠맛을 농축하고, 마지막에 참기름 2방울로 고급 향을 더해요!',
+      title: '양송이·단호박 호텔 크림 리조또 카피',
+      subtitle: '32,000원 호텔 리조또를 찬밥과 양송이로 3,800원에 재현',
+      category: 'normal',
+      tier: 'main',
+      badge: '카피 레시피 · 일치도 89%',
+      time: '18분',
+      servings: '2인분',
+      level: '보통',
+      kcal: 455,
+      protein: 14,
+      carbs: 60,
+      fat: 16,
+      cost: '3,800원',
+      thumb: 'assets/7c1e7bf66eb1080e.png',
+      shareImg: 'assets/c85852c5121a14f7.png',
+      required: ['양송이버섯', '양파', '버터', '우유', '찬밥'],
+      ingredientsText: '양송이버섯 6개 · 양파 ½개 · 버터 15g · 우유 220ml · 찬밥 1공기 · 소금·후추 · 참기름 2방울',
+      steps: [
+        '버터에 채 썬 양파와 얇게 썬 양송이를 수분이 날아갈 때까지 노릇하게 볶아요.',
+        '찬밥 1공기와 우유 220ml를 넣고 약불에서 6분 저으며 크림 농도를 맞춰요.',
+        '소금·후추로 간을 하고 불을 끈 뒤 참기름 2방울로 풍미를 올려 완성해요.'
+      ]
+    },
+    {
+      id: 'copy-cafe-basil-bagel',
+      copyCat: 'cafe',
+      originalDish: '유명 카페 바질 토마토 크림치즈 베이글',
+      originalPrice: 7800,
+      copyPrice: 1900,
+      savings: 5900,
+      matchRate: 94,
+      keyTrick: '비싼 바질 페스토 대신 깻잎 다짐 + 올리브유 + 마늘 약간이면 한국식 고급 허브 크림치즈 완성!',
+      title: '깻잎 토마토 카페 브런치 토스트 카피',
+      subtitle: '7,800원 카페 베이글을 식빵·깻잎·토마토로 1,900원에 94% 재현',
+      category: 'normal',
+      tier: 'simple',
+      badge: '카피 레시피 · 일치도 94%',
+      time: '8분',
+      servings: '1인분',
+      level: '아주 쉬움',
+      kcal: 310,
+      protein: 10,
+      carbs: 34,
+      fat: 14,
+      cost: '1,900원',
+      thumb: 'assets/7c1e7bf66eb1080e.png',
+      shareImg: 'assets/c85852c5121a14f7.png',
+      required: ['식빵', '크림치즈', '깻잎', '방울토마토'],
+      ingredientsText: '식빵 1장 · 크림치즈 2큰술 · 잘게 썬 깻잎 3장 · 방울토마토 4알 · 올리브유 ½작은술 · 후추',
+      steps: [
+        '크림치즈 2큰술에 곱게 다진 깻잎 3장과 올리브유 ½작은술을 섞어 허브 스프레드를 만들어요.',
+        '바삭하게 구운 식빵 위에 깻잎 크림치즈를 듬뿍 발라요.',
+        '반으로 자른 방울토마토를 올리고 통후추를 갈아 뿌려 완성해요.'
+      ]
+    },
+    {
+      id: 'copy-lobster-roll',
+      copyCat: 'seafood',
+      originalDish: '뉴욕 랍스터 버터롤',
+      originalPrice: 24000,
+      copyPrice: 2800,
+      savings: 21200,
+      matchRate: 87,
+      keyTrick: '두꺼운 게맛살을 결대로 찢어 버터+레몬즙+마요네즈에 코팅하면 랍스터 살 식감과 풍미가 확 살아나요!',
+      title: '게맛살 버터 랍스터롤 카피',
+      subtitle: '24,000원 랍스터롤을 고급 게맛살과 버터빵으로 2,800원에 재현',
+      category: 'normal',
+      tier: 'main',
+      badge: '카피 레시피 · 일치도 87%',
+      time: '10분',
+      servings: '1인분',
+      level: '아주 쉬움',
+      kcal: 365,
+      protein: 15,
+      carbs: 38,
+      fat: 16,
+      cost: '2,800원',
+      thumb: 'assets/7c1e7bf66eb1080e.png',
+      shareImg: 'assets/c85852c5121a14f7.png',
+      required: ['게맛살', '버터', '핫도그빵', '마요네즈'],
+      ingredientsText: '크래미(게맛살) 4줄 · 버터 15g · 핫도그빵(또는 식빵) 1개 · 마요네즈 1큰술 · 레몬즙 ½작은술 · 쪽파',
+      steps: [
+        '게맛살을 큼직하게 결대로 찢고 팬에 버터 10g을 녹여 1분간 가볍게 굴려 향을 입혀요.',
+        '한 김 식힌 게맛살에 마요네즈 1큰술, 레몬즙 ½작은술, 다진 쪽파를 섞어요.',
+        '남은 버터로 노릇하게 구운 빵 사이에 속을 듬뿍 채워 완성해요.'
+      ]
+    }
+  ];
+
   function loadState() {
+    const defaultProfile = {
+      nickname: '성준',
+      diet: '균형 식단',
+      allergies: [],
+      savedWon: 25400,
+      settings: {
+        excludePantryOnCart: true,
+        largeText: false,
+        showCookTimer: true
+      }
+    };
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -1934,12 +2534,25 @@
             { name: '버터', qty: '1조각' },
             { name: '우유', qty: '200 ml' }
           ],
+          cart: Array.isArray(parsed.cart) ? parsed.cart : [
+            { id: 'cart-init-1', name: '새송이버섯 2개', source: '새송이 버터 관자 카피 스테이크', checked: false },
+            { id: 'cart-init-2', name: '연두부 150g', source: '연두부 김치 아보카도 코코아볼', checked: false }
+          ],
           savedRecipes: Array.isArray(parsed.savedRecipes) && parsed.savedRecipes.length ? parsed.savedRecipes : [
             DEFAULT_RECIPES[3],
             DEFAULT_RECIPES[6]
           ],
           community: Array.isArray(parsed.community) && parsed.community.length ? parsed.community : DEFAULT_COMMUNITY,
-          followUps: parsed.followUps || {}
+          followUps: parsed.followUps || {},
+          profile: {
+            ...defaultProfile,
+            ...(parsed.profile || {}),
+            allergies: Array.isArray(parsed.profile && parsed.profile.allergies) ? parsed.profile.allergies : [],
+            settings: {
+              ...defaultProfile.settings,
+              ...((parsed.profile && parsed.profile.settings) || {})
+            }
+          }
         };
       }
     } catch (e) {}
@@ -1954,9 +2567,14 @@
         { name: '버터', qty: '1조각' },
         { name: '우유', qty: '200 ml' }
       ],
+      cart: [
+        { id: 'cart-init-1', name: '새송이버섯 2개', source: '새송이 버터 관자 카피 스테이크', checked: false },
+        { id: 'cart-init-2', name: '연두부 150g', source: '연두부 김치 아보카도 코코아볼', checked: false }
+      ],
       savedRecipes: [DEFAULT_RECIPES[3], DEFAULT_RECIPES[6]],
       community: DEFAULT_COMMUNITY,
-      followUps: {}
+      followUps: {},
+      profile: defaultProfile
     };
   }
 
@@ -1967,7 +2585,10 @@
   let currentWeirdGoal = '다이어트';
   let currentWeirdResult = WEIRD_RECIPES_DB['다이어트'];
   let savedFilter = 'all';
+  let copyFilter = 'all';
   let pendingAction = null; // { type: 'question'|'recipe', title, payload }
+  let cookTimerInterval = null;
+  let cookTimerRemain = 0;
 
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -2213,8 +2834,21 @@
     fridge: { on: 'assets/4a97c5e2d400b6b7.svg', off: 'assets/9aec5936c98b36f6.svg' },
     recipe: { on: 'assets/43369552ca4ac785.svg', off: 'assets/4e4a0886e5a5f919.svg' },
     saved:  { on: 'assets/1f6c25e8971cd106.svg', off: 'assets/0286312c6551bd23.svg' },
-    coin:   { on: 'assets/106275fce03d2a35.svg', off: 'assets/3263c4ca12e38577.svg' }
+    my:     { on: 'assets/106275fce03d2a35.svg', off: 'assets/3263c4ca12e38577.svg' }
   };
+
+  function applySettings() {
+    const shell = document.getElementById('appShell');
+    if (shell) shell.classList.toggle('largeText', Boolean(state.profile.settings.largeText));
+    updateHomeCartBadge();
+  }
+
+  function updateHomeCartBadge() {
+    const el = document.getElementById('homeCartBannerSub');
+    if (!el) return;
+    const remain = state.cart.filter(x => !x.checked).length;
+    el.textContent = remain > 0 ? `장볼 재료 ${remain}개 대기 중` : '장볼 메뉴·재료 저장';
+  }
 
   function renderHeader(screen) {
     const header = document.getElementById('topHeader');
@@ -2227,21 +2861,15 @@
               <div class="spriteCrop" style="width:24px;height:26px;">
                 <img alt="" src="assets/078555517796d211.png" style="height:2381.4%;left:-352.63%;top:-153.49%;width:4042.11%;" />
               </div>
-              <span class="homeBrandTitle">마녀의 식탁</span>
+              <span class="homeBrandTitle">마녀의 키친</span>
               <div class="spriteCrop" style="width:22px;height:26px;">
                 <img alt="" src="assets/078555517796d211.png" style="height:2381.4%;left:-957.14%;top:-153.49%;width:4388.57%;" />
               </div>
             </div>
             <div class="homeBrandSub">AI 레시피 가이드</div>
           </div>
-          <button class="homeBookmarkBtn" id="hdrBookmarkBtn" aria-label="내 레시피">
-            <div class="spriteCrop" style="width:31px;height:31px;">
-              <img alt="" src="assets/078555517796d211.png" style="height:2381.4%;left:-1023.26%;top:-176.74%;width:3572.09%;" />
-            </div>
-          </button>
         </div>
       `;
-      document.getElementById('hdrBookmarkBtn').onclick = () => navigate('saved');
       return;
     }
 
@@ -2249,10 +2877,13 @@
       fridge: { title: '내 냉장고', sub: 'MY PANTRY', icon: 'assets/e72a4cdefd2a29bf.svg', back: false },
       recipe: { title: 'AI 레시피', sub: 'AI RECIPE', icon: 'assets/08c6b581e0b7291e.svg', back: true },
       gate:   { title: 'AI 레시피', sub: 'COIN GATE', icon: 'assets/08c6b581e0b7291e.svg', back: true },
-      coin:   { title: '마법 코인', sub: 'REWARD CENTER', icon: 'assets/6d112c3097828725.svg', back: false },
+      coin:   { title: '마법 코인', sub: 'REWARD CENTER', icon: 'assets/08c6b581e0b7291e.svg', back: true },
       saved:  { title: '내 레시피', sub: 'SAVED RECIPES', icon: 'assets/2434fb6de508ac50.svg', back: false },
       share:  { title: '레시피 공유', sub: 'SHARE RECIPE', icon: 'assets/08c6b581e0b7291e.svg', back: true },
-      weird:  { title: '건강 괴식', sub: 'WEIRD & HEALTHY LAB', icon: 'assets/08c6b581e0b7291e.svg', back: true }
+      weird:  { title: '건강 괴식', sub: 'WEIRD & HEALTHY LAB', icon: 'assets/08c6b581e0b7291e.svg', back: true },
+      copy:   { title: '카피 레시피', sub: 'COPYCAT KITCHEN', icon: 'assets/08c6b581e0b7291e.svg', back: true },
+      cart:   { title: '장바구니', sub: 'SHOPPING CART', icon: 'assets/08c6b581e0b7291e.svg', back: true },
+      my:     { title: '마이페이지', sub: 'MY KITCHEN', icon: 'assets/6d112c3097828725.svg', back: false }
     };
     const m = metaMap[screen] || metaMap.fridge;
     header.className = 'topHeader';
@@ -2279,7 +2910,11 @@
   }
 
   function updateBottomNav(screen) {
-    const activeTab = (screen === 'gate') ? 'recipe' : (screen === 'share') ? 'saved' : (screen === 'weird') ? 'home' : screen;
+    const activeTab = (screen === 'gate') ? 'recipe'
+      : (screen === 'share') ? 'saved'
+      : (screen === 'coin') ? 'my'
+      : (screen === 'weird' || screen === 'copy' || screen === 'cart') ? 'home'
+      : screen;
     document.querySelectorAll('.navTab').forEach(btn => {
       const tab = btn.dataset.tab;
       const isOn = tab === activeTab;
@@ -2302,6 +2937,7 @@
 
     renderHeader(screen);
     updateBottomNav(screen);
+    updateHomeCartBadge();
 
     if (screen === 'fridge') renderFridgeScreen();
     if (screen === 'recipe') renderRecipeScreen();
@@ -2310,6 +2946,9 @@
     if (screen === 'saved') renderSavedScreen();
     if (screen === 'share') renderShareScreen();
     if (screen === 'weird') renderWeirdScreen();
+    if (screen === 'copy') renderCopyScreen();
+    if (screen === 'cart') renderCartScreen();
+    if (screen === 'my') renderMyScreen();
   }
 
   function goBack() {
@@ -2322,10 +2961,14 @@
       document.getElementById('mainView').scrollTop = 0;
       renderHeader(prev);
       updateBottomNav(prev);
+      updateHomeCartBadge();
       if (prev === 'fridge') renderFridgeScreen();
       if (prev === 'recipe') renderRecipeScreen();
       if (prev === 'saved') renderSavedScreen();
       if (prev === 'coin') renderCoinScreen(false);
+      if (prev === 'copy') renderCopyScreen();
+      if (prev === 'cart') renderCartScreen();
+      if (prev === 'my') renderMyScreen();
       return true;
     }
     if (currentScreen !== 'home') {
@@ -2446,6 +3089,61 @@
     document.getElementById('recIngCount').textContent = `${pad2(ingItems.length)} ITEMS`;
     document.getElementById('recIngredients').textContent = r.ingredientsText;
 
+    // 알레르기/제외 재료 맞춤 알림 체크
+    const allergyMap = {
+      '우유·유제품': ['우유', '버터', '치즈', '크림', '요거트'],
+      '견과류': ['땅콩', '아몬드', '호두', '잣', '캐슈'],
+      '갑각류': ['새우', '게', '랍스터', '크래미'],
+      '밀가루': ['밀가루', '식빵', '라면', '파스타', '베이글', '빵'],
+      '매운맛': ['고추', '고추장', '김치', '청양']
+    };
+    const matchedAllergies = (state.profile.allergies || []).filter(al => {
+      const kws = allergyMap[al] || [al];
+      return kws.some(kw => r.ingredientsText.includes(kw));
+    });
+    const allergyEl = document.getElementById('recAllergyBanner');
+    if (matchedAllergies.length) {
+      allergyEl.style.display = 'block';
+      allergyEl.textContent = `⚠ MY 제외 설정(${matchedAllergies.join(', ')}) 재료가 포함되어 있어요. 아래 AI 질문으로 대체 재료를 물어보거나 빼고 조리해 주세요!`;
+    } else {
+      allergyEl.style.display = 'none';
+    }
+
+    // 재료별 보유/장바구니 상태 칩 렌더링 (터치해서 개별 장바구니 담기)
+    const chipsEl = document.getElementById('recIngChips');
+    chipsEl.innerHTML = ingItems.map((item, idx) => {
+      const owned = isIngredientInPantry(item);
+      const inCart = state.cart.some(c => c.name === item && !c.checked);
+      const cls = inCart ? 'inCart' : owned ? 'owned' : '';
+      const tag = inCart ? '담김 ✓' : owned ? '보유' : '+ 담기';
+      return `<button type="button" class="ingChip ${cls}" data-ing-idx="${idx}"><span>${escapeHtml(item)}</span><span class="ingTagMini">${tag}</span></button>`;
+    }).join('');
+
+    chipsEl.querySelectorAll('[data-ing-idx]').forEach(btn => {
+      btn.onclick = () => {
+        const item = ingItems[Number(btn.dataset.ingIdx)];
+        if (!item) return;
+        const existIdx = state.cart.findIndex(c => c.name === item && !c.checked);
+        if (existIdx >= 0) {
+          state.cart.splice(existIdx, 1);
+          showToast(`"${item}" 장바구니에서 뺐어요.`);
+        } else {
+          state.cart.unshift({ id: 'cart-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), name: item, source: r.title, checked: false });
+          showToast(`"${item}" 장바구니에 담았어요!`);
+        }
+        saveState();
+        updateHomeCartBadge();
+        renderRecipeScreen();
+      };
+    });
+
+    const excludeOwned = Boolean(state.profile.settings.excludePantryOnCart);
+    const missingCount = ingItems.filter(it => !isIngredientInPantry(it)).length;
+    document.getElementById('btnAddRecipeToCart').textContent =
+      (excludeOwned && missingCount > 0 && missingCount < ingItems.length)
+        ? `🛒 부족한 재료 ${missingCount}개 장바구니 담기`
+        : `🛒 레시피 재료 장바구니 담기`;
+
     document.getElementById('recStepCount').textContent = `${pad2(r.steps.length)} STEPS`;
     document.getElementById('recSteps').innerHTML = r.steps.map((st, idx) => `
       <div class="stepItem">
@@ -2453,6 +3151,9 @@
         <span class="stepText">${escapeHtml(st)}</span>
       </div>
     `).join('');
+
+    const timerBar = document.getElementById('recTimerBar');
+    timerBar.style.display = state.profile.settings.showCookTimer ? 'flex' : 'none';
 
     const isSaved = state.savedRecipes.some(s => s.id === r.id);
     document.getElementById('btnSaveLabel').textContent = isSaved ? '내 레시피에 저장됨 ✓' : '내 레시피에 저장';
@@ -2612,7 +3313,9 @@
       ? `${window.location.origin}${window.location.pathname}`
       : 'https://qkdnrl97.github.io/witch-table-web/';
     const params = new URLSearchParams({ share: '1', id: r.id });
-    const known = DEFAULT_RECIPES.some(x => x.id === r.id) || Object.values(WEIRD_RECIPES_DB).some(x => x.id === r.id);
+    const known = DEFAULT_RECIPES.some(x => x.id === r.id)
+      || COPYCAT_RECIPES.some(x => x.id === r.id)
+      || Object.values(WEIRD_RECIPES_DB).some(x => x.id === r.id);
     if (!known) {
       params.set('title', r.title);
       params.set('sub', r.subtitle || '');
@@ -2625,21 +3328,21 @@
       params.set('steps', (r.steps || []).join('||'));
     }
     const url = `${base}?${params.toString()}`;
-    const text = `[마녀의 식탁] ${r.title}\n${r.time} · ${r.kcal}kcal (단백질 ${r.protein}g)\n재료: ${r.ingredientsText}\n${url}`;
-    return { title: `마녀의 식탁 · ${r.title}`, text, url };
+    const text = `[마녀의 키친] ${r.title}\n${r.time} · ${r.kcal}kcal (단백질 ${r.protein}g)\n재료: ${r.ingredientsText}\n${url}`;
+    return { title: `마녀의 키친 · ${r.title}`, text, url };
   }
 
   function checkSharedRecipeParam() {
     const params = new URLSearchParams(window.location.search);
     if (params.get('share') !== '1') return false;
     const id = params.get('id') || '';
-    const allKnown = [...DEFAULT_RECIPES, ...Object.values(WEIRD_RECIPES_DB)];
+    const allKnown = [...DEFAULT_RECIPES, ...COPYCAT_RECIPES, ...Object.values(WEIRD_RECIPES_DB)];
     let rec = allKnown.find(x => x.id === id);
     if (!rec && params.get('title')) {
       rec = {
         id: id || ('shared-' + Date.now()),
         title: params.get('title'),
-        subtitle: params.get('sub') || '친구가 공유한 마녀의 식탁 레시피예요.',
+        subtitle: params.get('sub') || '친구가 공유한 마녀의 키친 레시피예요.',
         category: 'normal',
         tier: 'simple',
         badge: '친구가 공유한 레시피',
@@ -2694,12 +3397,16 @@
       </div>
       <div class="btnRow2">
         <button class="btnSecondary" id="btnWeirdViewFull">조리법 보기</button>
-        <button class="btnSecondary" id="btnWeirdSave">${isSaved ? '저장됨 ✓' : '내 레시피 저장'}</button>
+        <button class="btnSecondary" id="btnWeirdCart">🛒 재료 담기</button>
       </div>
-      <button class="btnPrimary" id="btnWeirdPostComm">✦ 괴식 커뮤니티에 공유하기</button>
+      <div class="btnRow2">
+        <button class="btnSecondary" id="btnWeirdSave">${isSaved ? '저장됨 ✓' : '내 레시피 저장'}</button>
+        <button class="btnPrimary" id="btnWeirdPostComm">✦ 커뮤니티 공유</button>
+      </div>
     `;
 
     document.getElementById('btnWeirdViewFull').onclick = () => openRecipeDetail(r, r.title);
+    document.getElementById('btnWeirdCart').onclick = () => addRecipeToCart(r);
     document.getElementById('btnWeirdSave').onclick = () => {
       toggleSaveRecipe(r);
       renderWeirdScreen();
@@ -2815,6 +3522,217 @@
     document.getElementById('weirdCommPane').style.display = isCreate ? 'none' : 'flex';
   }
 
+  /* ==================== 09. 카피 레시피 렌더링 ==================== */
+  function generateCopycatRecipe(query) {
+    const q = (query || '').trim();
+    const low = q.toLowerCase();
+    const found = COPYCAT_RECIPES.find(c =>
+      c.title.toLowerCase().includes(low) ||
+      c.originalDish.toLowerCase().includes(low) ||
+      c.ingredientsText.toLowerCase().includes(low)
+    );
+    if (found) return found;
+
+    const id = 'copy-custom-' + Math.abs(Array.from(q).reduce((a, b) => ((a << 5) - a + b.charCodeAt(0)) | 0, 0));
+    return {
+      id,
+      copyCat: 'restaurant',
+      originalDish: `레스토랑 ${q}`,
+      originalPrice: 25000,
+      copyPrice: 3200,
+      savings: 21800,
+      matchRate: 88,
+      keyTrick: '비싼 주재료를 마트 가성비 식재료(버섯·두부·우유·버터)로 대체해 식감과 풍미를 살렸어요.',
+      title: `${q.slice(0, 14)} 가성비 카피 레시피`,
+      subtitle: `25,000원대 "${q}" 맛을 마트 재료로 3,200원에 따라 만드는 AI 카피 레시피`,
+      category: 'normal',
+      tier: 'simple',
+      badge: 'AI 카피 레시피 · 일치도 88%',
+      time: '15분',
+      servings: '1~2인분',
+      level: '쉬움',
+      kcal: 360,
+      protein: 16,
+      carbs: 38,
+      fat: 14,
+      cost: '3,200원',
+      thumb: 'assets/7c1e7bf66eb1080e.png',
+      shareImg: 'assets/c85852c5121a14f7.png',
+      ingredientsText: '새송이버섯 1개 · 양파 ½개 · 버터 15g · 우유 150ml · 다진 마늘 1작은술 · 소금·후추',
+      steps: [
+        '대체 주재료(버섯·양파)를 원조 요리와 비슷한 식감이 나도록 큼직하게 손질해요.',
+        '버터와 다진 마늘을 중약불에 볶아 레스토랑 풍미 베이스를 만들어요.',
+        '우유와 소금·후추로 농도를 맞추며 5분간 졸여 그럴싸하게 플레이팅해요.'
+      ]
+    };
+  }
+
+  function renderCopyScreen() {
+    const filtered = COPYCAT_RECIPES.filter(c => copyFilter === 'all' || c.copyCat === copyFilter);
+    document.getElementById('copyCountMeta').textContent = `${pad2(filtered.length)} RECIPES`;
+    const listEl = document.getElementById('copyRecipeList');
+    listEl.innerHTML = filtered.map(c => `
+      <div class="copyCard">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+          <span class="pillBadge">${escapeHtml(c.badge)}</span>
+          <span class="monoMeta">${escapeHtml(c.time)} · ${c.kcal}kcal</span>
+        </div>
+        <div style="font-size:11.5px;font-weight:700;color:var(--ink-muted);">원조: ${escapeHtml(c.originalDish)}</div>
+        <div style="font-family:var(--font-display);font-size:19px;font-weight:800;color:var(--ink-main);line-height:1.2;">${escapeHtml(c.title)}</div>
+        <div class="priceCompare">
+          <span class="priceOrig">₩${c.originalPrice.toLocaleString()}</span>
+          <span>→</span>
+          <span class="priceCopy">₩${c.copyPrice.toLocaleString()}</span>
+          <span class="savingsTag">₩${c.savings.toLocaleString()} 절약</span>
+        </div>
+        <div style="font-size:12px;color:var(--ink-sub);line-height:1.45;">
+          💡 <strong>카피 비법:</strong> ${escapeHtml(c.keyTrick)}
+        </div>
+        <div class="btnRow2">
+          <button class="btnPrimary" style="padding:9px 10px;font-size:12.5px;" data-copy-open="${c.id}">레시피 보기</button>
+          <button class="btnSecondary" style="padding:9px 10px;font-size:12.5px;" data-copy-cart="${c.id}">🛒 재료 담기</button>
+        </div>
+      </div>
+    `).join('');
+
+    listEl.querySelectorAll('[data-copy-open]').forEach(btn => {
+      btn.onclick = () => {
+        const rec = COPYCAT_RECIPES.find(x => x.id === btn.dataset.copyOpen);
+        if (!rec) return;
+        state.profile.savedWon = Number(state.profile.savedWon || 0) + Number(rec.savings || 0);
+        saveState();
+        openRecipeDetail(rec, `카피 레시피 · ${rec.title}`);
+      };
+    });
+    listEl.querySelectorAll('[data-copy-cart]').forEach(btn => {
+      btn.onclick = () => {
+        const rec = COPYCAT_RECIPES.find(x => x.id === btn.dataset.copyCart);
+        if (rec) addRecipeToCart(rec);
+      };
+    });
+  }
+
+  /* ==================== 10. 장바구니 렌더링 & 레시피 재료 담기 ==================== */
+  function isIngredientInPantry(ingLabel) {
+    const clean = String(ingLabel || '').toLowerCase();
+    return state.pantry.some(p => {
+      const pn = String(p.name || '').trim().toLowerCase();
+      return pn && (clean.includes(pn) || pn.includes(clean.split(' ')[0]));
+    });
+  }
+
+  function addRecipeToCart(recipe) {
+    const items = (recipe.ingredientsText || '').split('·').map(s => s.trim()).filter(Boolean);
+    if (!items.length) return;
+    const excludeOwned = Boolean(state.profile.settings.excludePantryOnCart);
+    let targetItems = excludeOwned ? items.filter(it => !isIngredientInPantry(it)) : items;
+    if (!targetItems.length) targetItems = items;
+
+    let added = 0;
+    targetItems.forEach(item => {
+      const dup = state.cart.some(c => c.name === item && !c.checked);
+      if (!dup) {
+        state.cart.unshift({
+          id: 'cart-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          name: item,
+          source: recipe.title,
+          checked: false
+        });
+        added += 1;
+      }
+    });
+    saveState();
+    updateHomeCartBadge();
+    if (currentScreen === 'recipe') renderRecipeScreen();
+    if (added > 0) {
+      showToast(`"${recipe.title}" 재료 ${added}개를 장바구니에 담았어요!`);
+    } else {
+      showToast('이미 장바구니에 모두 담겨 있어요.');
+    }
+  }
+
+  function renderCartScreen() {
+    const unchecked = state.cart.filter(x => !x.checked).length;
+    const checked = state.cart.length - unchecked;
+    document.getElementById('cartCountMeta').textContent = `남음 ${pad2(unchecked)} · 완료 ${pad2(checked)}`;
+    const listEl = document.getElementById('cartList');
+    const actBox = document.getElementById('cartActionBox');
+
+    if (!state.cart.length) {
+      listEl.innerHTML = `<div class="card"><p class="bodyText">장바구니가 비어 있어요. 레시피 화면에서 <strong>재료 장바구니에 담기</strong>를 누르거나 위에서 직접 추가해 보세요!</p></div>`;
+      actBox.style.display = 'none';
+      return;
+    }
+
+    actBox.style.display = 'flex';
+    listEl.innerHTML = state.cart.map(item => `
+      <div class="cartItem ${item.checked ? 'checked' : ''}">
+        <button class="cartCheck" data-cart-toggle="${item.id}" aria-label="체크">${item.checked ? '✓' : ''}</button>
+        <div style="flex:1;min-width:0;">
+          <div class="cartName">${escapeHtml(item.name)}</div>
+          <div class="cartSource">${escapeHtml(item.source || '직접 추가')}</div>
+        </div>
+        <button class="iconBtnPlain" data-cart-del="${item.id}" aria-label="삭제">
+          <img alt="" src="assets/09bb4811ab254718.svg" width="14" height="14" />
+        </button>
+      </div>
+    `).join('');
+
+    listEl.querySelectorAll('[data-cart-toggle]').forEach(btn => {
+      btn.onclick = () => {
+        const it = state.cart.find(x => x.id === btn.dataset.cartToggle);
+        if (!it) return;
+        it.checked = !it.checked;
+        saveState();
+        updateHomeCartBadge();
+        renderCartScreen();
+      };
+    });
+    listEl.querySelectorAll('[data-cart-del]').forEach(btn => {
+      btn.onclick = () => {
+        state.cart = state.cart.filter(x => x.id !== btn.dataset.cartDel);
+        saveState();
+        updateHomeCartBadge();
+        renderCartScreen();
+      };
+    });
+  }
+
+  /* ==================== 11. 마이페이지 렌더링 ==================== */
+  function renderMyScreen() {
+    const p = state.profile;
+    document.getElementById('myNicknameText').textContent = p.nickname || '성준';
+    const score = state.savedRecipes.length + state.pantry.length;
+    document.getElementById('myRankText').textContent =
+      score >= 10 ? '마녀의 키친 마스터 연금술사' : score >= 6 ? '마녀의 키친 주니어 셰프' : '마녀의 키친 수습 셰프';
+    document.getElementById('myCoinVal').textContent = String(state.coins);
+
+    document.getElementById('myStatPantry').textContent = `${state.pantry.length}개`;
+    document.getElementById('myStatSaved').textContent = `${state.savedRecipes.length}개`;
+    const remainCart = state.cart.filter(x => !x.checked).length;
+    document.getElementById('myStatCart').textContent = `${remainCart}개`;
+    const won = Number(p.savedWon || 0);
+    document.getElementById('myStatSavedWon').textContent = won >= 10000 ? `${(won / 10000).toFixed(1)}만` : `${won.toLocaleString()}원`;
+
+    const qRem = Math.max(0, FREE_QUESTION_LIMIT - state.freeQuestionsUsed);
+    const rRem = Math.max(0, FREE_RECIPE_LIMIT - state.freeRecipesUsed);
+    document.getElementById('myQuotaDesc').textContent =
+      `무료 AI 질문 ${qRem}/${FREE_QUESTION_LIMIT}회 · 무료 간단 레시피 ${rRem}/${FREE_RECIPE_LIMIT}개 남음`;
+    document.getElementById('myCartShortcutSub').textContent =
+      remainCart > 0 ? `장볼 재료 ${remainCart}개가 담겨 있어요` : '장볼 재료 체크리스트 관리';
+
+    document.querySelectorAll('#myDietChips .chipBtn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.diet === p.diet);
+    });
+    document.querySelectorAll('#myAllergyChips .chipBtn').forEach(btn => {
+      btn.classList.toggle('active', (p.allergies || []).includes(btn.dataset.allergy));
+    });
+
+    document.getElementById('toggleExcludePantry').classList.toggle('on', Boolean(p.settings.excludePantryOnCart));
+    document.getElementById('toggleLargeText').classList.toggle('on', Boolean(p.settings.largeText));
+    document.getElementById('toggleCookTimer').classList.toggle('on', Boolean(p.settings.showCookTimer));
+  }
+
   function toggleSaveRecipe(recipe) {
     const idx = state.savedRecipes.findIndex(r => r.id === recipe.id);
     if (idx >= 0) {
@@ -2884,6 +3802,191 @@
 
   document.getElementById('btnSaveCurrentRecipe').addEventListener('click', () => toggleSaveRecipe(currentRecipe));
   document.getElementById('btnShareCurrentRecipe').addEventListener('click', () => navigate('share'));
+  document.getElementById('btnAddRecipeToCart').addEventListener('click', () => addRecipeToCart(currentRecipe));
+  document.getElementById('btnGoCartFromRec').addEventListener('click', () => navigate('cart'));
+
+  document.getElementById('btnToggleCookTimer').addEventListener('click', () => {
+    const statusEl = document.getElementById('recTimerStatus');
+    const btnEl = document.getElementById('btnToggleCookTimer');
+    if (cookTimerInterval) {
+      clearInterval(cookTimerInterval);
+      cookTimerInterval = null;
+      statusEl.textContent = '⏱ 조리 타이머 정지됨';
+      btnEl.textContent = '5분 타이머 시작';
+      return;
+    }
+    cookTimerRemain = 300;
+    btnEl.textContent = '정지';
+    const tick = () => {
+      const m = Math.floor(cookTimerRemain / 60);
+      const s = cookTimerRemain % 60;
+      statusEl.textContent = `⏱ 남은 시간 ${pad2(m)}:${pad2(s)}`;
+      if (cookTimerRemain <= 0) {
+        clearInterval(cookTimerInterval);
+        cookTimerInterval = null;
+        btnEl.textContent = '5분 타이머 시작';
+        statusEl.textContent = '🔔 타이머 완료!';
+        showToast('🔔 5분 조리 타이머가 끝났어요!');
+      }
+      cookTimerRemain -= 1;
+    };
+    tick();
+    cookTimerInterval = setInterval(tick, 1000);
+  });
+
+  // 카피 레시피 이벤트
+  document.querySelectorAll('#copyFilterChips .chipBtn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      copyFilter = btn.dataset.copyCat;
+      document.querySelectorAll('#copyFilterChips .chipBtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCopyScreen();
+    });
+  });
+
+  document.getElementById('copySearchForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = document.getElementById('copySearchInput').value.trim();
+    if (!q) {
+      showToast('따라 만들고 싶은 비싼 음식을 입력해 주세요.');
+      return;
+    }
+    const rec = generateCopycatRecipe(q);
+    state.profile.savedWon = Number(state.profile.savedWon || 0) + Number(rec.savings || 20000);
+    saveState();
+    openRecipeDetail(rec, `카피 레시피 · ${q}`);
+    showToast(`"${q}" 가성비 카피 레시피를 만들었어요!`);
+  });
+
+  // 장바구니 이벤트
+  document.getElementById('cartAddForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('cartAddInput');
+    const name = input.value.trim();
+    if (!name) return;
+    state.cart.unshift({
+      id: 'cart-' + Date.now(),
+      name,
+      source: '직접 추가',
+      checked: false
+    });
+    input.value = '';
+    saveState();
+    updateHomeCartBadge();
+    renderCartScreen();
+    showToast(`"${name}" 장바구니에 추가했어요.`);
+  });
+
+  document.getElementById('btnMoveCheckedToPantry').addEventListener('click', () => {
+    const done = state.cart.filter(x => x.checked);
+    if (!done.length) {
+      showToast('먼저 마트에서 구매한 재료에 체크(✓)해 주세요.');
+      return;
+    }
+    done.forEach(item => {
+      const baseName = item.name.split(' ')[0];
+      const qty = item.name.slice(baseName.length).trim() || '적당량';
+      const exists = state.pantry.some(p => p.name === baseName);
+      if (!exists) state.pantry.push({ name: baseName, qty });
+    });
+    state.cart = state.cart.filter(x => !x.checked);
+    saveState();
+    updateHomeCartBadge();
+    renderCartScreen();
+    showToast(`구매 완료 재료 ${done.length}개를 내 냉장고로 옮겼어요!`);
+  });
+
+  document.getElementById('btnClearCheckedCart').addEventListener('click', () => {
+    const before = state.cart.length;
+    state.cart = state.cart.filter(x => !x.checked);
+    if (state.cart.length === before) {
+      showToast('체크 완료된 항목이 없어요.');
+      return;
+    }
+    saveState();
+    updateHomeCartBadge();
+    renderCartScreen();
+    showToast('완료 항목을 비웠어요.');
+  });
+
+  document.getElementById('btnCopyCartList').addEventListener('click', async () => {
+    const remain = state.cart.filter(x => !x.checked);
+    const listText = `[마녀의 키친 장바구니]\n` + (remain.length ? remain.map(x => `- ${x.name}`).join('\n') : '(장볼 항목 없음)');
+    if (window.AndroidBridge && typeof window.AndroidBridge.copyText === 'function') {
+      window.AndroidBridge.copyText('cart', listText);
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(listText);
+      showToast('장보기 목록을 복사했어요.');
+    } catch (e) {
+      showToast('장보기 목록 복사를 완료했어요.');
+    }
+  });
+
+  // 마이페이지 이벤트
+  document.getElementById('btnMyGoCoin').addEventListener('click', () => navigate('coin'));
+
+  document.getElementById('btnEditNickname').addEventListener('click', () => {
+    const next = prompt('마녀의 키친에서 사용할 닉네임을 입력하세요:', state.profile.nickname || '성준');
+    if (next && next.trim()) {
+      state.profile.nickname = next.trim().slice(0, 12);
+      saveState();
+      renderMyScreen();
+      showToast(`닉네임을 "${state.profile.nickname}"(으)로 변경했어요.`);
+    }
+  });
+
+  document.querySelectorAll('#myDietChips .chipBtn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.profile.diet = btn.dataset.diet;
+      saveState();
+      renderMyScreen();
+      showToast(`선호 식단: ${state.profile.diet}`);
+    });
+  });
+
+  document.querySelectorAll('#myAllergyChips .chipBtn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.allergy;
+      const list = state.profile.allergies || [];
+      const idx = list.indexOf(key);
+      if (idx >= 0) list.splice(idx, 1);
+      else list.push(key);
+      state.profile.allergies = list;
+      saveState();
+      renderMyScreen();
+      showToast(idx >= 0 ? `"${key}" 제외 해제` : `"${key}" 자동 알림 설정됨`);
+    });
+  });
+
+  document.getElementById('toggleExcludePantry').addEventListener('click', () => {
+    state.profile.settings.excludePantryOnCart = !state.profile.settings.excludePantryOnCart;
+    saveState();
+    renderMyScreen();
+  });
+
+  document.getElementById('toggleLargeText').addEventListener('click', () => {
+    state.profile.settings.largeText = !state.profile.settings.largeText;
+    saveState();
+    applySettings();
+    renderMyScreen();
+  });
+
+  document.getElementById('toggleCookTimer').addEventListener('click', () => {
+    state.profile.settings.showCookTimer = !state.profile.settings.showCookTimer;
+    saveState();
+    renderMyScreen();
+  });
+
+  document.getElementById('btnResetTestData').addEventListener('click', () => {
+    if (!confirm('무료 횟수·코인·장바구니 테스트 데이터를 초기화할까요?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    state = loadState();
+    applySettings();
+    renderMyScreen();
+    showToast('테스트 데이터를 초기화했어요.');
+  });
 
   document.getElementById('followUpForm').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -2987,6 +4090,7 @@
   });
 
   // 초기 화면 렌더링
+  applySettings();
   renderHeader('home');
   updateBottomNav('home');
   checkSharedRecipeParam();
