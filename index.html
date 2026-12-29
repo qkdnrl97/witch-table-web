@@ -2608,9 +2608,64 @@
 
   function getRecipeSharePayload() {
     const r = currentRecipe;
-    const url = `https://witchtable.tkapp.kr/recipe?id=${encodeURIComponent(r.id)}&title=${encodeURIComponent(r.title)}`;
+    const base = (window.location.origin && window.location.origin !== 'null' && !window.location.href.startsWith('https://appassets.androidplatform.net'))
+      ? `${window.location.origin}${window.location.pathname}`
+      : 'https://qkdnrl97.github.io/witch-table-web/';
+    const params = new URLSearchParams({ share: '1', id: r.id });
+    const known = DEFAULT_RECIPES.some(x => x.id === r.id) || Object.values(WEIRD_RECIPES_DB).some(x => x.id === r.id);
+    if (!known) {
+      params.set('title', r.title);
+      params.set('sub', r.subtitle || '');
+      params.set('time', r.time || '15분');
+      params.set('kcal', String(r.kcal || 300));
+      params.set('p', String(r.protein || 15));
+      params.set('c', String(r.carbs || 30));
+      params.set('f', String(r.fat || 10));
+      params.set('ing', r.ingredientsText || '');
+      params.set('steps', (r.steps || []).join('||'));
+    }
+    const url = `${base}?${params.toString()}`;
     const text = `[마녀의 식탁] ${r.title}\n${r.time} · ${r.kcal}kcal (단백질 ${r.protein}g)\n재료: ${r.ingredientsText}\n${url}`;
     return { title: `마녀의 식탁 · ${r.title}`, text, url };
+  }
+
+  function checkSharedRecipeParam() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('share') !== '1') return false;
+    const id = params.get('id') || '';
+    const allKnown = [...DEFAULT_RECIPES, ...Object.values(WEIRD_RECIPES_DB)];
+    let rec = allKnown.find(x => x.id === id);
+    if (!rec && params.get('title')) {
+      rec = {
+        id: id || ('shared-' + Date.now()),
+        title: params.get('title'),
+        subtitle: params.get('sub') || '친구가 공유한 마녀의 식탁 레시피예요.',
+        category: 'normal',
+        tier: 'simple',
+        badge: '친구가 공유한 레시피',
+        time: params.get('time') || '15분',
+        servings: '1~2인분',
+        level: '쉬움',
+        kcal: Number(params.get('kcal') || 300),
+        protein: Number(params.get('p') || 15),
+        carbs: Number(params.get('c') || 30),
+        fat: Number(params.get('f') || 10),
+        cost: '공유 레시피',
+        thumb: 'assets/7c1e7bf66eb1080e.png',
+        shareImg: 'assets/c85852c5121a14f7.png',
+        ingredientsText: params.get('ing') || '레시피 재료 정보를 확인하세요.',
+        steps: (params.get('steps') || '').split('||').filter(Boolean)
+      };
+      if (!rec.steps.length) rec.steps = ['재료를 손질해 팬에 볶아 맛있게 완성해요.'];
+    }
+    if (!rec) return false;
+    if (!state.unlockedRecipeIds.includes(rec.id)) {
+      state.unlockedRecipeIds.push(rec.id);
+      saveState();
+    }
+    openRecipeDetail(rec, `공유받은 레시피 · ${rec.title}`);
+    showToast(`친구가 공유한 "${rec.title}" 레시피를 열었어요!`);
+    return true;
   }
 
   /* ==================== 08. 건강 괴식 실험실 & 커뮤니티 렌더링 ==================== */
@@ -2890,7 +2945,12 @@
     if (navigator.share) {
       try { await navigator.share(payload); return; } catch (e) {}
     }
-    showToast('공유 내용을 복사했어요.');
+    try {
+      await navigator.clipboard.writeText(payload.text);
+      showToast('공유 내용과 링크를 복사했어요.');
+    } catch (e) {
+      showToast('공유 링크: ' + payload.url);
+    }
   });
 
   document.getElementById('btnShareBackSaved').addEventListener('click', () => navigate('saved'));
@@ -2929,6 +2989,7 @@
   // 초기 화면 렌더링
   renderHeader('home');
   updateBottomNav('home');
+  checkSharedRecipeParam();
 })();
 </script>
 </body>
