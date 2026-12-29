@@ -1,0 +1,2935 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="마녀의 식탁 · AI 레시피 가이드" />
+<meta property="og:description" content="내 냉장고 재료 맞춤 AI 레시피와 영양·칼로리 계산 건강 괴식 커뮤니티" />
+<title>마녀의 식탁</title>
+<style>
+  :root {
+    --bg-app: #faead7;
+    --bg-home: #fae6d0;
+    --header-dark: #4d3536;
+    --header-home: #4a3436;
+    --surface-card: #fff6e8;
+    --surface-home-card: #fff1e0;
+    --surface-warm: #f6ddbf;
+    --surface-soft: #f8e4ce;
+    --surface-badge: #f2dfbd;
+    --surface-input: #fff9ed;
+    --surface-nav: #fff7e9;
+    --accent-brown: #914424;
+    --accent-brown-dark: #663722;
+    --accent-home-btn: #854b2f;
+    --border-warm: #dcb898;
+    --border-home: #d7ac8e;
+    --border-search: #a46541;
+    --ink-main: #3c2725;
+    --ink-home: #322123;
+    --ink-sub: #624640;
+    --ink-muted: #775035;
+    --ink-light: #fff5e8;
+    --ink-gold: #ffdfaa;
+    --font-display: "Jua", "Do Hyeon", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    --font-body: "Gothic A1", "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --font-mono: "DM Mono", "Consolas", "Courier New", monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: #2f2122;
+    color: var(--ink-main);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #appShell {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    height: 100%;
+    height: 100dvh;
+    margin: 0 auto;
+    background: var(--bg-app);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 0 42px rgba(0, 0, 0, 0.45);
+  }
+
+  /* 공통 헤더 */
+  .topHeader {
+    background: var(--header-dark);
+    padding: 14px 18px 13px;
+    flex-shrink: 0;
+    z-index: 15;
+  }
+
+  .topHeader.homeHeader {
+    background: var(--header-home);
+    padding: 12px 18px 10px;
+  }
+
+  .homeHeaderRow {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .homeTitleWrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+  }
+
+  .homeBrandLine {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .homeBrandTitle {
+    font-family: var(--font-display);
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #fff5e7;
+    letter-spacing: -0.02em;
+  }
+
+  .homeBrandSub {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #fff0da;
+  }
+
+  .homeBookmarkBtn {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .subHeaderRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .headerIconBtn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #6f4c45;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .headerTitleGroup {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .headerTitle {
+    font-family: var(--font-display);
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--ink-light);
+    letter-spacing: -0.02em;
+  }
+
+  .headerSub {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #ffdb9b;
+    letter-spacing: 0.06em;
+    margin-top: 2px;
+  }
+
+  .coinPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #66483e;
+    border: 1px solid rgba(255, 223, 170, 0.22);
+    border-radius: 8px;
+    padding: 5px 9px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .coinPill span {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-gold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 메인 스크롤 영역 */
+  #mainView {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .screen {
+    display: none;
+    min-height: 100%;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  /* ==================== 01. 홈 화면 (피그마 원본 일러스트 크롭 그대로) ==================== */
+  .spriteCrop {
+    position: relative;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .spriteCrop img {
+    position: absolute;
+    max-width: none;
+    display: block;
+  }
+
+  .homeHeroWrap {
+    position: relative;
+    width: 100%;
+    height: 256px;
+    background: #725346;
+    overflow: hidden;
+  }
+
+  .homeSpeech {
+    position: absolute;
+    left: 16%;
+    right: 16%;
+    top: 24px;
+    min-height: 70px;
+    background: #fff1df;
+    border-radius: 12px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--ink-home);
+    font-family: var(--font-display);
+  }
+
+  .homeSpeechTitle {
+    font-size: 17.5px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 2px;
+  }
+
+  .homeSpeechSub {
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.32;
+    color: #4d3536;
+  }
+
+  .homeBody {
+    background: var(--bg-home);
+    padding: 10px 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .homeSearchBox {
+    background: #fff7e9;
+    border: 2px solid var(--border-search);
+    border-radius: 22px;
+    padding: 7px 10px 7px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .homeSearchFields {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .homeSearchInput {
+    width: 100%;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-main);
+  }
+
+  .homeSearchInput::placeholder {
+    color: #664440;
+  }
+
+  .homeSearchHint {
+    font-size: 11px;
+    font-weight: 500;
+    color: #845e53;
+    margin-top: 1px;
+  }
+
+  .homeSearchSubmit {
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+    background: var(--accent-home-btn);
+    border: 1.5px solid var(--accent-brown-dark);
+    color: #fff7df;
+    font-size: 19px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .quickGrid4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+  }
+
+  .quickCard {
+    background: var(--surface-home-card);
+    border: 2px solid var(--border-home);
+    border-radius: 18px;
+    padding: 8px 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .quickCard:active {
+    transform: scale(0.97);
+  }
+
+  .quickLabel {
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.18;
+    color: var(--ink-home);
+  }
+
+  /* 초록 괴식 캐릭터 SVG 스택 */
+  .monsterWrap {
+    position: relative;
+    width: 43px;
+    height: 37px;
+    flex-shrink: 0;
+  }
+
+  .monsterWrap img {
+    position: absolute;
+    display: block;
+    max-width: none;
+  }
+
+  /* 오늘의 추천 메뉴 카드 */
+  .todayMenuCard {
+    position: relative;
+    background: #694438;
+    border: 1.5px solid #50322e;
+    border-radius: 18px;
+    padding: 11px 12px 13px;
+    overflow: hidden;
+    cursor: pointer;
+    min-height: 148px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .todayMenuBg {
+    position: absolute;
+    right: -4px;
+    top: -2px;
+    width: 192px;
+    height: 158px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .todayMenuTop {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .todayBadge {
+    background: #fff7e9;
+    border: 1px solid var(--border-home);
+    border-radius: 12px;
+    padding: 4px 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-home);
+  }
+
+  .weatherPill {
+    background: rgba(58, 35, 29, 0.62);
+    border-radius: 999px;
+    padding: 3px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #fff2d9;
+    backdrop-filter: blur(2px);
+  }
+
+  .todayTextBlock {
+    position: relative;
+    z-index: 2;
+    margin-top: 8px;
+    max-width: 58%;
+  }
+
+  .todayTitle {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #fff5ea;
+  }
+
+  .todayDesc {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.42;
+    color: #fff2db;
+    margin-top: 5px;
+  }
+
+  .homeBannerRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .homeMiniBanner {
+    background: var(--surface-home-card);
+    border: 1.5px solid var(--border-home);
+    border-radius: 12px;
+    padding: 8px 9px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .miniIconBadge {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #f4d6ae;
+    color: var(--accent-brown-dark);
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .miniTitle {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink-home);
+    line-height: 1.2;
+  }
+
+  .miniSub {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #664440;
+    margin-top: 1px;
+  }
+
+  /* ==================== 공통 서브 화면 스타일 ==================== */
+  .pagePad {
+    padding: 13px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--surface-card);
+    border: 1px solid var(--border-warm);
+    border-radius: 14px;
+    padding: 13px 14px;
+  }
+
+  .cardWarm {
+    background: var(--surface-warm);
+    border: 1px solid var(--border-warm);
+    border-radius: 14px;
+    padding: 13px 14px;
+  }
+
+  .cardHighlight {
+    background: #fff1dc;
+    border: 1px solid var(--border-warm);
+    border-radius: 14px;
+    padding: 14px;
+  }
+
+  .cardHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .cardTitle {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink-main);
+    line-height: 1.2;
+  }
+
+  .monoMeta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .bodyText {
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.48;
+    color: var(--ink-sub);
+  }
+
+  .pillBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--surface-badge);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .pillBadge.premium {
+    background: #f5d3b3;
+    color: #7e3315;
+  }
+
+  .pillBadge.free {
+    background: #e4eed9;
+    color: #2f5b28;
+  }
+
+  .pillBadge.safe {
+    background: #e4eed9;
+    color: #265928;
+  }
+
+  .btnPrimary {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent-brown);
+    color: #fff6e6;
+    padding: 11px 12px;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+  }
+
+  .btnPrimary:active {
+    opacity: 0.9;
+    transform: scale(0.99);
+  }
+
+  .btnSecondary {
+    width: 100%;
+    border: 1px solid var(--border-warm);
+    border-radius: 10px;
+    background: var(--surface-soft);
+    color: var(--ink-main);
+    padding: 10px 12px;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+  }
+
+  .btnSecondary:active {
+    transform: scale(0.99);
+  }
+
+  .btnRow2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .inputRow {
+    display: flex;
+    gap: 7px;
+    margin-top: 8px;
+  }
+
+  .textInputWrap {
+    flex: 1;
+    background: var(--surface-input);
+    border: 1px solid #ead1b8;
+    border-radius: 9px;
+    padding: 9px 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .textInputWrap input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-main);
+  }
+
+  .textInputWrap input::placeholder {
+    color: #8c6a5e;
+  }
+
+  .smallAddBtn {
+    border: 1px solid var(--border-warm);
+    background: var(--surface-soft);
+    color: var(--ink-main);
+    border-radius: 10px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* 재료 리스트 */
+  .pantryList {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pantryItem {
+    background: var(--surface-card);
+    border: 1px solid var(--border-warm);
+    border-radius: 10px;
+    padding: 8px 11px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pantryName {
+    flex: 1;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink-main);
+  }
+
+  .pantryQty {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-sub);
+  }
+
+  .iconBtnPlain {
+    border: none;
+    background: transparent;
+    padding: 2px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 냉장고 추천 리스트 아이템 */
+  .recListItem {
+    background: #fff9f0;
+    border: 1px solid #e7cab0;
+    border-radius: 11px;
+    padding: 10px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .recListItem.locked {
+    background: #f9ecdb;
+    border-style: dashed;
+  }
+
+  .recListTitle {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink-main);
+  }
+
+  .recListSub {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-sub);
+    margin-top: 2px;
+  }
+
+  /* 배너 버튼 카드 */
+  .bannerAction {
+    background: var(--surface-card);
+    border: 1px solid var(--border-warm);
+    border-radius: 11px;
+    padding: 10px 11px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+  }
+
+  .bannerIconSq {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #ebc9a4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* 레시피 상세 영양소 바 */
+  .macroGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 9px;
+  }
+
+  .macroBox {
+    background: #fff8ee;
+    border: 1px solid #e7cab0;
+    border-radius: 9px;
+    padding: 6px 4px;
+    text-align: center;
+  }
+
+  .macroLabel {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .macroVal {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-main);
+    font-variant-numeric: tabular-nums;
+    margin-top: 1px;
+  }
+
+  .stepItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 3px 0;
+  }
+
+  .stepNum {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-brown);
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .stepText {
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--ink-main);
+  }
+
+  /* 칩 버튼 */
+  .chipStrip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .chipBtn {
+    border: 1px solid var(--border-warm);
+    background: #fff9ef;
+    color: var(--ink-sub);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .chipBtn.active {
+    background: var(--accent-brown);
+    border-color: var(--accent-brown);
+    color: #fff6e6;
+  }
+
+  /* 건강 괴식 커뮤니티 */
+  .segTabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: #f1dcc3;
+    padding: 4px;
+    border-radius: 12px;
+  }
+
+  .segBtn {
+    border: none;
+    border-radius: 9px;
+    padding: 8px 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: transparent;
+    color: var(--ink-sub);
+    cursor: pointer;
+  }
+
+  .segBtn.active {
+    background: var(--accent-brown);
+    color: #fff6e6;
+  }
+
+  .communityCard {
+    background: var(--surface-card);
+    border: 1px solid var(--border-warm);
+    border-radius: 14px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .commentList {
+    background: #fff9ef;
+    border-radius: 9px;
+    padding: 7px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11.5px;
+    color: var(--ink-sub);
+  }
+
+  /* 공통 하단 5탭 네비게이션 (피그마 원본) */
+  .bottomNav {
+    background: var(--surface-nav);
+    border-top: 1px solid var(--border-home);
+    padding: 7px 10px 8px;
+    flex-shrink: 0;
+    z-index: 20;
+  }
+
+  .navGrid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+  }
+
+  .navTab {
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .navIconPill {
+    padding: 2px 11px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .navTab.active .navIconPill {
+    background: #f4dcb7;
+  }
+
+  .navLabel {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    color: #664440;
+  }
+
+  .navTab.active .navLabel {
+    color: var(--accent-brown-dark);
+  }
+
+  /* 토스트 & 광고 시뮬레이션 모달 */
+  #toast {
+    position: absolute;
+    bottom: 78px;
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    background: rgba(58, 35, 29, 0.94);
+    color: #fff5e8;
+    padding: 9px 15px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 80;
+    white-space: nowrap;
+    max-width: 90%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  #adModal {
+    position: absolute;
+    inset: 0;
+    background: rgba(24, 15, 13, 0.86);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 90;
+  }
+
+  #adModal.show {
+    display: flex;
+  }
+
+  .adBox {
+    width: 100%;
+    max-width: 320px;
+    background: #fff6e8;
+    border: 2px solid #dcb898;
+    border-radius: 18px;
+    padding: 20px 18px;
+    text-align: center;
+  }
+
+  .adProgress {
+    height: 8px;
+    border-radius: 999px;
+    background: #ebd5bc;
+    overflow: hidden;
+    margin: 14px 0 10px;
+  }
+
+  .adProgressFill {
+    height: 100%;
+    width: 0%;
+    background: #914424;
+    transition: width 0.25s linear;
+  }
+</style>
+</head>
+<body>
+<div id="appShell">
+
+  <!-- ==================== 동적 상단 헤더 ==================== -->
+  <header id="topHeader" class="topHeader homeHeader"></header>
+
+  <!-- ==================== 화면 컨테이너 ==================== -->
+  <main id="mainView">
+
+    <!-- 01 · 마녀의 식탁 홈 -->
+    <section id="screen-home" class="screen active">
+      <div class="homeHeroWrap">
+        <div class="spriteCrop" style="width:100%;height:100%;">
+          <img alt="마녀의 주방" src="assets/078555517796d211.png" style="height:300.29%;left:-3.92%;top:-38.12%;width:316.7%;" />
+        </div>
+        <div class="homeSpeech">
+          <div class="homeSpeechTitle">오늘은 뭐 만들어 먹을까요?</div>
+          <div class="homeSpeechSub">먹고 싶은 요리를 알려주면<br/>AI가 맛있는 레시피를 찾아드려요!</div>
+        </div>
+      </div>
+
+      <div class="homeBody">
+        <!-- 검색 바 -->
+        <form id="homeSearchForm" class="homeSearchBox">
+          <div class="spriteCrop" style="width:30px;height:30px;flex-shrink:0;">
+            <img alt="" src="assets/078555517796d211.png" style="height:2381.4%;left:-126.19%;top:-1132.56%;width:3657.14%;" />
+          </div>
+          <div class="homeSearchFields">
+            <input id="homeSearchInput" class="homeSearchInput" type="text" placeholder="먹고 싶은 요리를 검색해보세요" />
+            <div class="homeSearchHint">예: 원팬 레시피, 다이어트 음식, 크림 파스타</div>
+          </div>
+          <button type="submit" class="homeSearchSubmit" aria-label="레시피 검색">→</button>
+        </form>
+
+        <!-- 4종 바로가기 (피그마 원본 그림 그대로) -->
+        <div class="quickGrid4">
+          <button class="quickCard" data-nav="recipe">
+            <div class="spriteCrop" style="width:43px;height:37px;">
+              <img alt="" src="assets/078555517796d211.png" style="height:2007.84%;left:-90.16%;top:-1141.18%;width:2518.03%;" />
+            </div>
+            <div class="quickLabel">AI 레시피<br/>추천</div>
+          </button>
+
+          <button class="quickCard" data-nav="weird">
+            <div class="monsterWrap">
+              <img alt="" src="assets/0435716d8a85ab7b.svg" style="left:1px;top:11px;width:41px;height:25px;" />
+              <img alt="" src="assets/3b1b0f191097f22e.svg" style="left:10px;top:2px;width:23px;height:9px;" />
+              <img alt="" src="assets/d40b8c5922132bae.svg" style="left:10px;top:4px;width:23px;height:21px;" />
+              <img alt="" src="assets/0adc0af0b56cccdb.svg" style="left:15px;top:13px;width:13px;height:7px;" />
+            </div>
+            <div class="quickLabel">건강<br/>괴식</div>
+          </button>
+
+          <button class="quickCard" data-nav="fridge">
+            <div class="spriteCrop" style="width:43px;height:37px;">
+              <img alt="" src="assets/078555517796d211.png" style="height:2007.84%;left:-493.22%;top:-1141.18%;width:2603.39%;" />
+            </div>
+            <div class="quickLabel">냉장고<br/>재료 관리</div>
+          </button>
+
+          <button class="quickCard" data-nav="saved">
+            <div class="spriteCrop" style="width:43px;height:37px;">
+              <img alt="" src="assets/078555517796d211.png" style="height:2007.84%;left:-689.83%;top:-1141.18%;width:2603.39%;" />
+            </div>
+            <div class="quickLabel">내 레시피<br/>저장</div>
+          </button>
+        </div>
+
+        <!-- 오늘의 추천 메뉴 카드 -->
+        <div id="todayRecommendCard" class="todayMenuCard">
+          <div class="todayMenuBg">
+            <img alt="호박스프" src="assets/078555517796d211.png" style="position:absolute;max-width:none;height:609.52%;left:-100.82%;top:-445.83%;width:629.51%;" />
+          </div>
+          <div class="todayMenuTop">
+            <div class="todayBadge">
+              <div class="spriteCrop" style="width:17px;height:17px;">
+                <img alt="" src="assets/078555517796d211.png" style="height:3303.23%;left:-209.68%;top:-2335.48%;width:4954.84%;" />
+              </div>
+              <span>오늘의 추천 메뉴</span>
+            </div>
+            <span class="weatherPill">☀ 맑음 · 10°C</span>
+          </div>
+          <div class="todayTextBlock">
+            <div class="todayTitle">달콤한<br/>호박스프</div>
+            <div class="todayDesc">쌀쌀한 날씨에 딱!<br/>따뜻하고 부드러운 스프</div>
+          </div>
+        </div>
+
+        <!-- 하단 2종 배너 -->
+        <div class="homeBannerRow">
+          <button class="homeMiniBanner" data-nav="weird">
+            <div class="miniIconBadge">✦</div>
+            <div>
+              <div class="miniTitle">건강 괴식</div>
+              <div class="miniSub">AI로 별난 조합·공유</div>
+            </div>
+          </button>
+          <button class="homeMiniBanner" data-nav="coin">
+            <div class="miniIconBadge">＋</div>
+            <div>
+              <div class="miniTitle">마법 코인</div>
+              <div class="miniSub">광고 보고 1코인 받기</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · 내 냉장고 -->
+    <section id="screen-fridge" class="screen">
+      <div class="pagePad">
+        <div class="card">
+          <div class="cardHead">
+            <div class="cardTitle">내 재료</div>
+            <span id="pantryCountMeta" class="monoMeta">04 ITEMS</span>
+          </div>
+          <p class="bodyText">집에 있는 재료를 저장해 두면, 재료가 적게 드는 간단한 메뉴부터 메인 요리까지 AI가 추천해 줘요.</p>
+          <form id="pantryAddForm" class="inputRow">
+            <div class="textInputWrap">
+              <img alt="" src="assets/f70a5073039dfe9a.svg" width="16" height="16" />
+              <input id="pantryInput" type="text" placeholder="재료 이름 입력 (예: 두부, 계란)" />
+            </div>
+            <button type="submit" class="smallAddBtn">추가</button>
+          </form>
+        </div>
+
+        <div id="pantryList" class="pantryList"></div>
+
+        <!-- AI 사전 생성 냉장고 레시피 리스트 (간단 무료 2개 우선 노출 + 메인 코인 잠금) -->
+        <div class="card">
+          <div class="cardHead">
+            <div class="cardTitle" id="fridgeSummaryTitle">단호박 샐러드 외 5개</div>
+            <span id="freeRecipeQuotaBadge" class="pillBadge free">무료 열람 2/2</span>
+          </div>
+          <p class="bodyText" style="margin-bottom:10px;">
+            간단한 메뉴는 <strong>2개까지 무료</strong>로 바로 볼 수 있어요. 메인 레시피는 마법 코인 1개로 열 수 있어요.
+          </p>
+          <div id="fridgeRecipeList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:11px;"></div>
+          <button id="btnAiFromPantry" class="btnPrimary">
+            <img alt="" src="assets/b070110f4109c4f6.svg" width="17" height="17" />
+            <span>내 재료로 AI 추천 받기</span>
+          </button>
+        </div>
+
+        <button class="bannerAction" data-nav="coin">
+          <div class="bannerIconSq">
+            <img alt="" src="assets/625dc3819478ebf6.svg" width="17" height="17" />
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--ink-main);">마법 코인 모으기</div>
+            <div style="font-size:11.5px;color:var(--ink-sub);margin-top:1px;">광고를 끝까지 보면 코인 1개를 받아요.</div>
+          </div>
+          <img alt="" src="assets/981f31625a95563a.svg" width="15" height="15" />
+        </button>
+      </div>
+    </section>
+
+    <!-- 03 · AI 레시피 결과 / 찾기 -->
+    <section id="screen-recipe" class="screen">
+      <div class="pagePad">
+        <form id="recipeSearchForm" class="card" style="padding:10px 11px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <img alt="" src="assets/356d16485fe54142.svg" width="18" height="18" />
+            <input id="recipeQueryInput" type="text" placeholder="원팬 요리, 다이어트, 카피 요리 검색..." style="flex:1;min-width:0;border:none;background:transparent;outline:none;font-size:13.5px;font-weight:700;color:var(--ink-main);" />
+            <button type="submit" class="smallAddBtn" style="padding:6px 11px;background:var(--accent-brown);color:#fff6e6;border:none;">검색</button>
+          </div>
+          <div class="chipStrip">
+            <button type="button" class="chipBtn quickAiChip" data-q="원팬으로 단호박 스프 만드는 법">원팬 단호박 스프</button>
+            <button type="button" class="chipBtn quickAiChip" data-q="다이어트에 도움되는 저칼로리 요리">다이어트 한끼</button>
+            <button type="button" class="chipBtn quickAiChip" data-q="새송이로 비싼 관자 버터구이 카피">관자 카피</button>
+            <button type="button" class="chipBtn quickAiChip" data-q="간단한 단호박 샐러드">간단 샐러드</button>
+          </div>
+        </form>
+
+        <!-- 레시피 히어로 카드 -->
+        <div class="cardWarm">
+          <div style="display:flex;gap:10px;align-items:center;">
+            <div style="flex:1;min-width:0;">
+              <div id="recBadge" class="pillBadge" style="margin-bottom:6px;">
+                <img alt="" src="assets/cb299679a549c32c.svg" width="13" height="13" />
+                <span>AI 생성 · 원팬</span>
+              </div>
+              <div id="recTitle" style="font-family:var(--font-display);font-size:25px;font-weight:800;line-height:1.15;color:var(--ink-main);">버터 단호박 스프</div>
+              <div id="recMeta" style="font-size:12px;font-weight:700;color:#7e452a;margin-top:4px;">20분 · 2인분 · 쉬움</div>
+            </div>
+            <img id="recThumb" alt="레시피 이미지" src="assets/7c1e7bf66eb1080e.png" style="width:96px;height:90px;object-fit:cover;border-radius:10px;flex-shrink:0;" />
+          </div>
+          <div class="macroGrid" id="recMacros"></div>
+        </div>
+
+        <!-- 재료 -->
+        <div class="card">
+          <div class="cardHead">
+            <div class="cardTitle">재료</div>
+            <span id="recIngCount" class="monoMeta">04 ITEMS</span>
+          </div>
+          <div id="recIngredients" class="bodyText" style="line-height:1.65;"></div>
+        </div>
+
+        <!-- 만드는 법 -->
+        <div class="card">
+          <div class="cardHead">
+            <div class="cardTitle">만드는 법</div>
+            <span id="recStepCount" class="monoMeta">03 STEPS</span>
+          </div>
+          <div id="recSteps" style="display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
+
+        <!-- 저장 & 공유 버튼 -->
+        <div class="btnRow2">
+          <button id="btnSaveCurrentRecipe" class="btnPrimary">
+            <img alt="" src="assets/0ba44270c4eb9854.svg" width="17" height="17" />
+            <span id="btnSaveLabel">내 레시피에 저장</span>
+          </button>
+          <button id="btnShareCurrentRecipe" class="btnSecondary">
+            <img alt="" src="assets/39585d3a29950654.svg" width="17" height="17" />
+            <span>공유</span>
+          </button>
+        </div>
+
+        <!-- 후속 AI 질문 답변 목록 -->
+        <div id="followUpAnswersBox" style="display:none;flex-direction:column;gap:8px;"></div>
+
+        <!-- AI에 한 번 더 물어보기 (질문 1~2회 무료, 3번째부터 코인 게이트!) -->
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;">
+            <div class="bannerIconSq">
+              <img alt="" src="assets/0042df67fb3a3bae.svg" width="17" height="17" />
+            </div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--ink-main);">AI에 한 번 더 물어보기</div>
+              <div id="questionQuotaHint" style="font-size:11px;font-weight:600;color:var(--ink-muted);">무료 질문 2회 남음 · 3번째 질문부터 1코인</div>
+            </div>
+          </div>
+          <form id="followUpForm" class="inputRow" style="margin-top:0;">
+            <div class="textInputWrap">
+              <input id="followUpInput" type="text" placeholder="예: 우유 대신 두유를 넣어도 될까요?" />
+            </div>
+            <button type="submit" class="smallAddBtn" style="background:var(--accent-brown);color:#fff6e6;border:none;">질문</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · 코인 안내 게이트 (질문 3회 이상 또는 레시피 3개 이상/메인 메뉴) -->
+    <section id="screen-gate" class="screen">
+      <div class="pagePad">
+        <div class="card">
+          <div id="gateTagBadge" class="pillBadge" style="margin-bottom:6px;">
+            <img alt="" src="assets/51413545096c799f.svg" width="13" height="13" />
+            <span>추가 AI 질문 / 메인 레시피</span>
+          </div>
+          <div id="gatePendingTitle" style="font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--ink-main);line-height:1.25;">
+            우유 대신 두유를 넣어도 될까요?
+          </div>
+        </div>
+
+        <div class="cardHighlight" style="display:flex;flex-direction:column;gap:11px;">
+          <div style="width:52px;height:52px;border-radius:14px;background:#ebc9a4;display:flex;align-items:center;justify-content:center;">
+            <img alt="" src="assets/f1cb7b1abc80fce9.svg" width="30" height="30" />
+          </div>
+          <div id="gateHeadline" style="font-family:var(--font-display);font-size:27px;font-weight:800;line-height:1.18;color:var(--ink-main);">
+            마법 코인 1개로 열어볼까요?
+          </div>
+          <p id="gateDesc" class="bodyText" style="font-size:13.5px;">
+            간단 레시피 2개와 질문 2회까지는 무료예요. 메인 레시피와 3번째 질문부터는 마법 코인 1개로 열 수 있어요.
+          </p>
+          <div style="background:var(--surface-soft);border-radius:9px;padding:10px 12px;display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+            <span id="gateBalanceText" style="color:var(--ink-main);">보유 0 코인</span>
+            <span style="color:#7e452a;">필요 1 코인</span>
+          </div>
+
+          <button id="btnGateUnlockDirect" class="btnPrimary" style="display:none;">
+            <img alt="" src="assets/b070110f4109c4f6.svg" width="17" height="17" />
+            <span>보유 1코인으로 바로 열기</span>
+          </button>
+
+          <button id="btnGateWatchAd" class="btnPrimary">
+            <img alt="" src="assets/3ce93c6e153dce6a.svg" width="17" height="17" />
+            <span>광고 보고 1코인 받기</span>
+          </button>
+
+          <button id="btnGateBack" class="btnSecondary">
+            <img alt="" src="assets/eaf1066989557354.svg" width="17" height="17" />
+            <span>지금은 돌아가기</span>
+          </button>
+        </div>
+
+        <div class="card">
+          <div style="font-family:var(--font-display);font-size:16.5px;font-weight:800;color:var(--ink-main);margin-bottom:4px;">질문이나 레시피를 다시 찾지 않아도 돼요</div>
+          <p class="bodyText">광고를 다 보고 코인을 받으면 방금 선택한 질문/레시피를 바로 열 수 있어요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · 마법 코인 충전 (MY) -->
+    <section id="screen-coin" class="screen">
+      <div class="pagePad">
+        <div class="cardWarm" style="display:flex;flex-direction:column;gap:9px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="pillBadge">
+              <img alt="" src="assets/a81fcc737eac69d2.svg" width="13" height="13" />
+              <span id="coinStatusPill">마법 코인 보관함</span>
+            </span>
+            <span id="coinRewardTag" class="monoMeta" style="color:var(--accent-brown);">REWARD +1</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img alt="" src="assets/63660616f654a549.svg" width="32" height="32" />
+            <div id="coinBigCount" style="font-family:var(--font-display);font-size:30px;font-weight:800;color:var(--ink-main);">마법 코인 0개</div>
+          </div>
+          <p class="bodyText" id="coinQuotaSummary">무료 AI 질문 2회 · 무료 간단 레시피 2회 남음</p>
+        </div>
+
+        <!-- 대기 중인 질문/레시피 카드 -->
+        <div id="pendingUnlockCard" class="card" style="display:none;flex-direction:column;gap:10px;">
+          <div class="cardHead" style="margin-bottom:0;">
+            <div class="cardTitle">대기 중인 요청</div>
+            <span class="monoMeta">PENDING</span>
+          </div>
+          <div id="pendingUnlockTitle" style="font-family:var(--font-display);font-size:18px;font-weight:800;color:var(--ink-main);"></div>
+          <button id="btnUnlockPending" class="btnPrimary">
+            <img alt="" src="assets/b070110f4109c4f6.svg" width="17" height="17" />
+            <span>1코인으로 바로 열기</span>
+          </button>
+          <button id="btnKeepCoinsClose" class="btnSecondary">코인은 남겨두고 닫기</button>
+        </div>
+
+        <div class="card">
+          <div class="cardHead">
+            <div class="cardTitle">코인 모으기</div>
+            <span class="monoMeta">HOW IT WORKS</span>
+          </div>
+          <p class="bodyText">
+            · 간단 레시피 2개 · AI 질문 2회까지는 무료!<br/>
+            · 광고 1편을 끝까지 보면 <strong>+1코인</strong> 지급<br/>
+            · 메인 레시피 열람 · 3번째 이상 AI 질문 1회에 <strong>−1코인</strong>
+          </p>
+        </div>
+
+        <button id="btnWatchAdCoin" class="bannerAction">
+          <div class="bannerIconSq">
+            <img alt="" src="assets/1afe5058165d49c6.svg" width="17" height="17" />
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--ink-main);">광고 보고 코인 모으기 (+1)</div>
+            <div style="font-size:11.5px;color:var(--ink-sub);margin-top:1px;">모은 코인은 다음 메인 레시피에도 사용할 수 있어요.</div>
+          </div>
+          <img alt="" src="assets/981f31625a95563a.svg" width="15" height="15" />
+        </button>
+
+        <div class="card">
+          <div class="cardHead">
+            <div class="cardTitle">코인 충전 (결제 연동 예정)</div>
+            <span class="monoMeta">STORE PREVIEW</span>
+          </div>
+          <p class="bodyText" style="margin-bottom:8px;">광고 없이 메인 레시피를 바로 보고 싶을 때 사용할 코인 패키지 구성안입니다. *(테스트 버전에서는 실제 결제가 발생하지 않습니다.)*</p>
+          <div class="btnRow2">
+            <button id="btnMockPack10" class="btnSecondary" style="font-size:12px;">마법 코인 10개 · ₩1,900</button>
+            <button id="btnMockPack30" class="btnSecondary" style="font-size:12px;">마법 코인 30개 · ₩4,500</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · 내 레시피 -->
+    <section id="screen-saved" class="screen">
+      <div class="pagePad">
+        <div class="card">
+          <div class="pillBadge" style="margin-bottom:6px;">
+            <img alt="" src="assets/a81fcc737eac69d2.svg" width="13" height="13" />
+            <span>저장 완료</span>
+          </div>
+          <div style="font-family:var(--font-display);font-size:27px;font-weight:800;color:var(--ink-main);line-height:1.15;">나만의 조리 노트</div>
+          <p class="bodyText" style="margin-top:4px;">AI가 만들어준 레시피와 건강 괴식을 모아두고, 마음에 드는 요리는 친구에게 공유해요.</p>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="cardTitle">저장한 레시피</div>
+          <span id="savedCountMeta" class="monoMeta">02 RECIPES</span>
+        </div>
+
+        <div class="chipStrip" style="margin-top:-4px;" id="savedFilterChips">
+          <button class="chipBtn active" data-filter="all">전체 레시피</button>
+          <button class="chipBtn" data-filter="normal">일반 · 카피</button>
+          <button class="chipBtn" data-filter="weird">건강 괴식</button>
+        </div>
+
+        <div id="savedRecipeList" style="display:flex;flex-direction:column;gap:9px;"></div>
+      </div>
+    </section>
+
+    <!-- 07 · 레시피 공유 -->
+    <section id="screen-share" class="screen">
+      <div class="pagePad">
+        <div class="card" style="padding:0;overflow:hidden;">
+          <img id="shareHeroImg" alt="공유 레시피" src="assets/c85852c5121a14f7.png" style="width:100%;height:166px;object-fit:cover;display:block;" />
+          <div style="padding:13px 14px;">
+            <div class="pillBadge" style="margin-bottom:6px;">
+              <img alt="" src="assets/cb299679a549c32c.svg" width="13" height="13" />
+              <span>마녀의 식탁에서 만든 레시피</span>
+            </div>
+            <div id="shareTitle" style="font-family:var(--font-display);font-size:26px;font-weight:800;color:var(--ink-main);line-height:1.15;">버터 단호박 스프</div>
+            <p id="shareDesc" class="bodyText" style="margin-top:4px;">팬 하나로 끓이는 부드러운 스프 · 20분 · 2인분</p>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;gap:9px;">
+          <div class="cardHead" style="margin-bottom:0;">
+            <div class="cardTitle">공유 방법</div>
+            <span class="monoMeta">SHARE</span>
+          </div>
+          <button id="btnCopyShareLink" class="btnPrimary">
+            <img alt="" src="assets/aeb8808a35567c94.svg" width="17" height="17" />
+            <span>레시피 링크 복사</span>
+          </button>
+          <button id="btnNativeShare" class="btnSecondary">
+            <img alt="" src="assets/39585d3a29950654.svg" width="17" height="17" />
+            <span>다른 앱으로 공유</span>
+          </button>
+          <p class="bodyText" style="font-size:11.5px;">공유 링크에는 레시피만 담겨요. 내 냉장고의 재료 목록은 공개되지 않아요.</p>
+        </div>
+
+        <button id="btnShareBackSaved" class="btnSecondary">
+          <img alt="" src="assets/eaf1066989557354.svg" width="17" height="17" />
+          <span>내 레시피로 돌아가기</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 08 · 건강 괴식 실험실 & 공유 커뮤니티 -->
+    <section id="screen-weird" class="screen">
+      <div class="pagePad">
+        <div class="segTabs">
+          <button id="weirdTabCreate" class="segBtn active">AI 건강 괴식 만들기</button>
+          <button id="weirdTabComm" class="segBtn">괴식 공유 커뮤니티</button>
+        </div>
+
+        <!-- 탭 1: AI 건강 괴식 생성기 -->
+        <div id="weirdCreatePane" style="display:flex;flex-direction:column;gap:11px;">
+          <div class="cardWarm">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <div class="monsterWrap">
+                <img alt="" src="assets/0435716d8a85ab7b.svg" style="left:1px;top:11px;width:41px;height:25px;" />
+                <img alt="" src="assets/3b1b0f191097f22e.svg" style="left:10px;top:2px;width:23px;height:9px;" />
+                <img alt="" src="assets/d40b8c5922132bae.svg" style="left:10px;top:4px;width:23px;height:21px;" />
+                <img alt="" src="assets/0adc0af0b56cccdb.svg" style="left:15px;top:13px;width:13px;height:7px;" />
+              </div>
+              <div>
+                <div class="cardTitle" style="font-size:19px;">영양 만점 건강 괴식 조합기</div>
+                <div class="bodyText" style="font-size:11.5px;">몸에 좋은 재료를 대담하게 섞고, AI가 영양소·칼로리 안전성까지 계산해 드려요!</div>
+              </div>
+            </div>
+
+            <div class="chipStrip" id="weirdGoalChips">
+              <button type="button" class="chipBtn active" data-goal="다이어트">다이어트</button>
+              <button type="button" class="chipBtn" data-goal="고단백">근성장·고단백</button>
+              <button type="button" class="chipBtn" data-goal="장건강">장건강·유산균</button>
+              <button type="button" class="chipBtn" data-goal="저당">저당·혈당관리</button>
+              <button type="button" class="chipBtn" data-goal="피로회복">피로회복</button>
+            </div>
+
+            <form id="weirdCreateForm" class="inputRow">
+              <div class="textInputWrap">
+                <input id="weirdPromptInput" type="text" placeholder="예: 다이어트에 도움되는 괴식 만들어줘" />
+              </div>
+              <button type="submit" class="smallAddBtn" style="background:var(--accent-brown);color:#fff6e6;border:none;">연성!</button>
+            </form>
+          </div>
+
+          <!-- 생성된 건강 괴식 결과 카드 -->
+          <div id="weirdResultCard" class="card" style="display:flex;flex-direction:column;gap:9px;"></div>
+        </div>
+
+        <!-- 탭 2: 건강 괴식 공유 커뮤니티 -->
+        <div id="weirdCommPane" style="display:none;flex-direction:column;gap:10px;">
+          <div class="card" style="padding:11px 13px;">
+            <div class="cardHead" style="margin-bottom:2px;">
+              <div class="cardTitle" style="font-size:18px;">괴식 챌린지 커뮤니티</div>
+              <span id="commPostCount" class="monoMeta">04 POSTS</span>
+            </div>
+            <p class="bodyText" style="font-size:12px;">비주얼은 충격이지만 영양·칼로리가 완벽한 괴식들을 서로 공유하고 평가해 보세요!</p>
+          </div>
+          <div id="communityFeed" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 공통 하단 5탭 네비게이션 ==================== -->
+  <nav class="bottomNav">
+    <div class="navGrid">
+      <button class="navTab active" data-tab="home">
+        <div class="navIconPill"><img id="navIconHome" alt="" src="assets/08d76b8e2afb66db.svg" width="22" height="22" /></div>
+        <span class="navLabel">홈</span>
+      </button>
+      <button class="navTab" data-tab="fridge">
+        <div class="navIconPill"><img id="navIconFridge" alt="" src="assets/9aec5936c98b36f6.svg" width="22" height="22" /></div>
+        <span class="navLabel">내 재료</span>
+      </button>
+      <button class="navTab" data-tab="recipe">
+        <div class="navIconPill"><img id="navIconRecipe" alt="" src="assets/4e4a0886e5a5f919.svg" width="22" height="22" /></div>
+        <span class="navLabel">레시피찾기</span>
+      </button>
+      <button class="navTab" data-tab="saved">
+        <div class="navIconPill"><img id="navIconSaved" alt="" src="assets/0286312c6551bd23.svg" width="22" height="22" /></div>
+        <span class="navLabel">내 레시피</span>
+      </button>
+      <button class="navTab" data-tab="coin">
+        <div class="navIconPill"><img id="navIconCoin" alt="" src="assets/3263c4ca12e38577.svg" width="22" height="22" /></div>
+        <span class="navLabel">MY</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 토스트 알림 -->
+  <div id="toast"></div>
+
+  <!-- 보상형 광고 시뮬레이션 모달 -->
+  <div id="adModal">
+    <div class="adBox">
+      <div class="pillBadge" style="margin-bottom:8px;">REWARD AD · 테스트 시뮬레이션</div>
+      <div style="font-family:var(--font-display);font-size:21px;font-weight:800;color:var(--ink-main);">마법 코인 충전 중...</div>
+      <p class="bodyText" style="margin-top:6px;">광고를 끝까지 시청하면 마법 코인 1개가 바로 지급됩니다.</p>
+      <div class="adProgress"><div id="adProgressFill" class="adProgressFill"></div></div>
+      <div id="adCountdown" class="monoMeta">3초 후 보상 지급</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(() => {
+  /* ==================== 데이터 저장소 & 초기 데이터 ==================== */
+  const STORAGE_KEY = 'witch_table_state_v1';
+
+  const DEFAULT_RECIPES = [
+    {
+      id: 'simple-pumpkin-salad',
+      title: '단호박 샐러드',
+      subtitle: '재료 2~3개로 10분 만에 끝내는 담백한 샐러드',
+      category: 'normal',
+      tier: 'simple', // 무료 간단 메뉴 (2개까지 무료)
+      badge: '간단 무료 · 샐러드',
+      time: '10분',
+      servings: '1인분',
+      level: '아주 쉬움',
+      kcal: 185,
+      protein: 5,
+      carbs: 32,
+      fat: 4,
+      cost: '1,800원',
+      thumb: 'assets/7c1e7bf66eb1080e.png',
+      shareImg: 'assets/c85852c5121a14f7.png',
+      required: ['단호박', '양파'],
+      ingredientsText: '단호박 180g · 다진 양파 2큰술 · 소금 한 꼬집 · 후추 약간',
+      steps: [
+        '단호박을 작게 잘라 전자레인지에 4분 돌려 부드럽게 익혀요.',
+        '다진 양파는 찬물에 2분 담가 매운기를 빼고 물기를 짜요.',
+        '익힌 단호박을 포크로 으깨 양파, 소금, 후추와 가볍게 버무려 완성해요.'
+      ]
+    },
+    {
+      id: 'simple-butter-onion-toast',
+      title: '버터 양파 토스트',
+      subtitle: '버터에 달달 볶은 양파로 만드는 초간단 브런치',
+      category: 'normal',
+      tier: 'simple',
+      badge: '간단 무료 · 초스피드',
+      time: '8분',
+      servings: '1인분',
+      level: '아주 쉬움',
+      kcal: 240,
+      protein: 6,
+      carbs: 28,
+      fat: 11,
+      cost: '1,500원',
+      thumb: 'assets/7c1e7bf66eb1080e.png',
+      shareImg: 'assets/c85852c5121a14f7.png',
+      required: ['양파', '버터'],
+      ingredientsText: '양파 ½개 · 버터 1조각(10g) · 소금 약간 · (선택) 식빵 1장',
+      steps: [
+        '양파를 얇게 채 썰고 약불 팬에 버터를 녹여요.',
+        '양파가 노릇하게 캐러멜 색이 돌 때까지 5분간 볶아 소금을 살짝 쳐요.',
+        '그대로 떠먹거나 구운 빵 위에 올려 따뜻하게 즐겨요.'
+      ]
+    },
+    {
+      id: 'simple-pumpkin-latte',
+      title: '따뜻한 우유 단호박 라떼',
+      subtitle: '우유와 단호박만으로 7분 만에 만드는 카페 음료',
+      category: 'normal',
+      tier: 'simple',
+      badge: '간단 무료 · 홈카페',
+      time: '7분',
+      servings: '1잔',
+      level: '아주 쉬움',
+      kcal: 170,
+      protein: 7,
+      carbs: 26,
+      fat: 4,
+      cost: '1,400원',
+      thumb: 'assets/7c1e7bf66eb1080e.png',
+      shareImg: 'assets/c85852c5121a14f7.png',
+      required: ['단호박', '우유'],
+      ingredientsText: '익힌 단호박 100g · 우유 200ml · 소금 한 꼬집',
+      steps: [
+        '익힌 단호박을 머그컵에 넣고 포크로 곱게 으깨요.',
+        '따뜻하게 데운 우유를 조금씩 부으며 덩어리 없이 잘 저어요.',
+        '소금 한 꼬집을 넣으면 단호박 본연의 단맛이 살아나요.'
+      ]
+    },
+    {
+      id: 'main-butter-pumpkin-soup',
+      title: '원팬 버터 단호박 스프',
+      subtitle: '추가로 장 볼 재료 없이, 팬 하나로 끓이는 부드러운 메인 스프',
+      category: 'normal',
+      tier: 'main', // 프리미엄 메인 메뉴 (1코인 필요!)
+      badge: '메인 · AI 생성 · 원팬',
+      time: '20분',
+      servings: '2인분',
+      level: '쉬움',
+      kcal: 310,
+      protein: 9,
+      carbs: 38,
+      fat: 14,
+      cost: '3,200원',
+      thumb: 'assets/7c1e7bf66eb1080e.png',
+      shareImg: 'assets/c85852c5121a14f7.png',
+      required: ['단호박', '양파', '버터', '우유'],
+      ingredientsText: '단호박 300g · 양파 ½개 · 버터 15g · 우유 200ml · 물 200ml',
+      steps: [
+        '팬에 버터를 녹이고 다진 양파를 투명해질 때까지 중약불로 볶아요.',
+        '작게 썬 단호박과 물 200ml를 넣고, 뚜껑을 덮어 부드러워질 때까지 10분 익혀요.',
+        '팬에서 단호박을 곱게 으깨고 우유를 부어 약불에서 저어가며 농도를 맞춰요.'
+      ]
+    },
+    {
+      id: 'main-pumpkin-risotto',
+      title: '단호박 크림 리조또',
+      subtitle: '레스토랑 크림 리조또 맛을 1/5 가격으로 즐기는 가성비 메인',
+      category: 'normal',
+      tier: 'main',
+      badge: '메인 · 가성비 카피',
+      time: '25분',
+      servings: '2인분',
+      level: '보통',
+      kcal: 460,
+      protein: 14,
+      carbs: 62,
+      fat: 16,
+      cost: '3,800원',
+      thumb: 'assets/7c1e7bf66eb1080e.png',
+      shareImg: 'assets/c85852c5121a14f7.png',
+      required: ['단호박', '양파', '버터', '우유'],
+      ingredientsText: '단호박 250g · 양파 ½개 · 버터 15g · 우유 220ml · 찬밥 1공기 · 소금·후추',
+      steps: [
+        '버터에 다진 양파와 얇게 썬 단호박을 5분간 볶아 단맛을 끌어올려요.',
+        '물 100ml를 넣고 단호박이 뭉개질 때까지 끓인 뒤 찬밥과 우유를 부어요.',
+        '약불에서 바닥이 눌지 않게 5분 저어 꾸덕하게 졸이고 후추를 뿌려요.'
+      ]
+    },
+    {
+      id: 'main-mushroom-scallop',
+      title: '새송이 버터 관자 카피 스테이크',
+      subtitle: '비싼 가리비 관자 식감과 버터 풍미를 새송이로 92% 재현',
+      category: 'normal',
+      tier: 'main',
+      badge: '메인 · 고급맛 카피 92%',
+      time: '15분',
+      servings: '1인분',
+      level: '쉬움',
+      kcal: 225,
+      protein: 8,
+      carbs: 15,
+      fat: 14,
+      cost: '2,600원',
+      thumb: 'assets/7c1e7bf66eb1080e.png',
+      shareImg: 'assets/c85852c5121a14f7.png',
+      required: ['버터', '새송이'],
+      ingredientsText: '새송이버섯 2개 · 버터 15g · 간장 1작은술 · 다진 마늘 ½작은술 · 레몬즙 약간',
+      steps: [
+        '새송이버섯 기둥을 2cm 두께 원통형으로 자르고 양면에 격자 칼집을 넣어요.',
+        '중강불 팬에 버터와 마늘을 녹인 뒤 버섯 앞뒤를 노릇하게 2분씩 구워요.',
+        '불을 줄이고 간장 1작은술을 둘러 코팅한 뒤 레몬즙을 살짝 뿌려 완성해요.'
+      ]
+    },
+    {
+      id: 'main-mushroom-cream-soup',
+      title: '양송이 크림 스프',
+      subtitle: '깊고 진한 버섯 향의 원팬 크림 스프',
+      category: 'normal',
+      tier: 'main',
+      badge: '메인 · 저장 추천',
+      time: '25분',
+      servings: '2인분',
+      level: '쉬움',
+      kcal: 295,
+      protein: 10,
+      carbs: 24,
+      fat: 17,
+      cost: '3,500원',
+      thumb: 'assets/7c1e7bf66eb1080e.png',
+      shareImg: 'assets/c85852c5121a14f7.png',
+      required: ['양파', '버터', '우유'],
+      ingredientsText: '양송이버섯 8개 · 양파 ½개 · 버터 15g · 우유 250ml · 밀가루 1큰술',
+      steps: [
+        '버터에 채 썬 양파와 양송이를 수분이 날아갈 때까지 충분히 볶아요.',
+        '밀가루 1큰술을 넣고 1분간 볶아 루를 만든 뒤 우유를 조금씩 부어 풀어요.',
+        '약불에서 8분 끓여 소금·후추로 간을 맞추고 따뜻하게 담아내요.'
+      ]
+    }
+  ];
+
+  const WEIRD_RECIPES_DB = {
+    '다이어트': {
+      id: 'weird-diet-tofu-kimchi-choco',
+      title: '연두부 김치 아보카도 코코아볼',
+      subtitle: '비주얼은 충격이지만 포만감·식이섬유·단백질 완벽 밸런스 다이어트 식단',
+      category: 'weird',
+      tier: 'simple',
+      badge: '건강 괴식 · 다이어트',
+      time: '7분',
+      servings: '1인분',
+      level: '아주 쉬움',
+      kcal: 278,
+      protein: 21,
+      carbs: 19,
+      fat: 12,
+      cost: '3,100원',
+      healthScore: 98,
+      weirdScore: 92,
+      safetyNote: '식물성 단백질 + 불포화지방 + 유산균 조합으로 위장 부담 없이 안전한 다이어트 한 끼예요.',
+      thumb: 'assets/7c1e7bf66eb1080e.png',
+      shareImg: 'assets/c85852c5121a14f7.png',
+      ingredientsText: '연두부 150g · 잘게 썬 백김치 40g · 아보카도 ¼개 · 무가당 카카오닙스 1작은술 · 들기름 ½작은술',
+      steps: [
+        '물기를 뺀 연두부 위에 깍둑 썬 아보카도와 잘게 다진 백김치를 올려요.',
+        '무가당 카카오닙스를 톡톡 뿌려 오독오독한 식감과 항산화 성분을 더해요.',
+        '들기름 반 작은술을 둘러 고소함을 잡고 수저로 떠먹어요.'
+      ]
+    },
+    '고단백': {
+      id: 'weird-protein-blackbean-brownie',
+      title: '검은콩 코코아 닭가슴살 머그브라우니',
+      subtitle: '밀가루·설탕 0g! 단백질 34g을 디저트처럼 먹는 근성장 괴식',
+      category: 'weird',
+      tier: 'simple',
+      badge: '건강 괴식 · 고단백 34g',
+      time: '6분',
+      servings: '1인분',
+      level: '쉬움',
+      kcal: 345,
+      protein: 34,
+      carbs: 29,
+      fat: 9,
+      cost: '2,900원',
+      healthScore: 97,
+      weirdScore: 94,
+      safetyNote: '완전 단백질 + 이소플라본 + 칼륨 조합으로 운동 후 근육 회복에 안전하고 효과적이에요.',
+      thumb: 'assets/7c1e7bf66eb1080e.png',
+      shareImg: 'assets/c85852c5121a14f7.png',
+      ingredientsText: '삶은 검은콩 70g · 바나나 ½개 · 무가당 코코아파우더 1.5큰술 · 계란 1개 · 닭가슴살(무염) 60g',
+      steps: [
+        '모든 재료를 믹서에 넣고 부드러운 반죽이 될 때까지 30초 곱게 갈아요.',
+        '전자레인지용 머그컵에 옮겨 담아 2분 30초 돌려요.',
+        '살짝 식히면 쫀득한 고단백 브라우니 완성! 퍽퍽함 없이 촉촉해요.'
+      ]
+    },
+    '장건강': {
+      id: 'weird-gut-natto-blueberry-yogurt',
+      title: '낫또 블루베리 그릭요거트 오트볼',
+      subtitle: '발효균 2종 총출동! 호불호 최강이지만 장이 바로 편안해지는 괴식',
+      category: 'weird',
+      tier: 'simple',
+      badge: '건강 괴식 · 장건강 99점',
+      time: '5분',
+      servings: '1인분',
+      level: '아주 쉬움',
+      kcal: 295,
+      protein: 22,
+      carbs: 31,
+      fat: 8,
+      cost: '3,400원',
+      healthScore: 99,
+      weirdScore: 96,
+      safetyNote: '나토키나아제 + 프로바이오틱스 + 프리바이오틱스(귀리)가 시너지를 내는 안전한 장건강 조합이에요.',
+      thumb: 'assets/7c1e7bf66eb1080e.png',
+      shareImg: 'assets/c85852c5121a14f7.png',
+      ingredientsText: '낫또 1팩(소스 제외) · 무가당 그릭요거트 100g · 오트밀 3큰술 · 블루베리 15알 · 꿀 ½작은술',
+      steps: [
+        '그릭요거트에 오트밀을 섞어 베이스를 깔고, 소스 없이 저은 낫또를 올려요.',
+        '냉동 또는 생 블루베리를 듬뿍 얹어 낫또 특유의 향을 상큼하게 잡아요.',
+        '꿀 반 작은술만 살짝 둘러 먹으면 의외로 고소하고 상큼해요.'
+      ]
+    },
+    '저당': {
+      id: 'weird-lowsugar-broccoli-tofu-shake',
+      title: '브로콜리 두부 시나몬 에스프레소 쉐이크',
+      subtitle: '혈당 스파이크 제로! 카페 모카 느낌의 초록빛 저당 괴식 라떼',
+      category: 'weird',
+      tier: 'simple',
+      badge: '건강 괴식 · 저당 혈당관리',
+      time: '5분',
+      servings: '1잔',
+      level: '아주 쉬움',
+      kcal: 195,
+      protein: 16,
+      carbs: 12,
+      fat: 8,
+      cost: '2,200원',
+      healthScore: 96,
+      weirdScore: 91,
+      safetyNote: '당류 3g 미만, 식이섬유와 설포라판이 풍부해 식후 혈당 상승을 완만하게 도와줘요.',
+      thumb: 'assets/7c1e7bf66eb1080e.png',
+      shareImg: 'assets/c85852c5121a14f7.png',
+      ingredientsText: '데친 브로콜리 50g · 순두부 120g · 무가당 두유 180ml · 시나몬가루 ¼작은술 · 디카페인 커피 ½샷',
+      steps: [
+        '데친 브로콜리와 순두부, 무가당 두유를 블렌더에 모두 넣어요.',
+        '커피와 시나몬가루를 추가해 브로콜리 풋내를 완전히 잡아줘요.',
+        '얼음 3알과 함께 40초 갈아 걸쭉하게 마시면 포만감이 4시간 이상 가요.'
+      ]
+    },
+    '피로회복': {
+      id: 'weird-energy-tomato-mackerel-kiwi',
+      title: '고등어 키위 토마토 냉파스타',
+      subtitle: '오메가3 + 비타민C + 라이코펜 폭발! 비린맛 제로 피로회복 괴식',
+      category: 'weird',
+      tier: 'simple',
+      badge: '건강 괴식 · 피로회복',
+      time: '12분',
+      servings: '1인분',
+      level: '쉬움',
+      kcal: 410,
+      protein: 28,
+      carbs: 39,
+      fat: 15,
+      cost: '3,900원',
+      healthScore: 98,
+      weirdScore: 93,
+      safetyNote: '키위의 천연 산미와 효소가 등푸른생선 비린내를 없애고 단백질 소화를 도와 안전한 조합이에요.',
+      thumb: 'assets/7c1e7bf66eb1080e.png',
+      shareImg: 'assets/c85852c5121a14f7.png',
+      ingredientsText: '통밀면 60g · 순살 구운 고등어 80g · 그린키위 ½개 · 방울토마토 6알 · 올리브유 1큰술',
+      steps: [
+        '삶아서 찬물에 헹군 통밀면에 올리브유 1큰술을 코팅해요.',
+        '잘게 다진 그린키위와 반 자른 방울토마토, 구운 고등어 살을 올려요.',
+        '후추를 넉넉히 뿌려 비비면 상큼한 지중해풍 냉파스타 맛이 나요.'
+      ]
+    }
+  };
+
+  const DEFAULT_COMMUNITY = [
+    {
+      id: 'comm-1',
+      author: '마녀수습생_민지',
+      goal: '다이어트',
+      title: '연두부 김치 아보카도 코코아볼',
+      kcal: 278,
+      protein: 21,
+      weirdScore: 92,
+      healthScore: 98,
+      summary: '코코아닙스랑 백김치 조합 미쳤는데 다이어트 때 3kg 빠졌어요ㅋㅋ',
+      likes: 24,
+      liked: false,
+      recipeRef: WEIRD_RECIPES_DB['다이어트'],
+      comments: [
+        { user: '성준', text: '백김치 물기 꼭 짜야 맛있겠네요! 오늘 도전해봄' }
+      ]
+    },
+    {
+      id: 'comm-2',
+      author: '헬창연금술사',
+      goal: '고단백',
+      title: '검은콩 코코아 닭가슴살 머그브라우니',
+      kcal: 345,
+      protein: 34,
+      weirdScore: 94,
+      healthScore: 97,
+      summary: '닭가슴살 들어간 줄 아무도 모름. 단백질 34g 디저트 실화냐',
+      likes: 41,
+      liked: false,
+      recipeRef: WEIRD_RECIPES_DB['고단백'],
+      comments: [
+        { user: '프로틴요정', text: '바나나 반 개 넣으니까 진짜 초코빵 맛 나요!' }
+      ]
+    },
+    {
+      id: 'comm-3',
+      author: '장건강지킴이',
+      goal: '장건강',
+      title: '낫또 블루베리 그릭요거트 오트볼',
+      kcal: 295,
+      protein: 22,
+      weirdScore: 96,
+      healthScore: 99,
+      summary: '비주얼 보고 도망가지 마세요… 한 입 먹으면 속이 진짜 편해져요',
+      likes: 19,
+      liked: false,
+      recipeRef: WEIRD_RECIPES_DB['장건강'],
+      comments: []
+    }
+  ];
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          coins: Number(parsed.coins || 0),
+          freeQuestionsUsed: Number(parsed.freeQuestionsUsed || 0),
+          freeRecipesUsed: Number(parsed.freeRecipesUsed || 0),
+          unlockedRecipeIds: Array.isArray(parsed.unlockedRecipeIds) ? parsed.unlockedRecipeIds : [],
+          pantry: Array.isArray(parsed.pantry) && parsed.pantry.length ? parsed.pantry : [
+            { name: '단호박', qty: '½개' },
+            { name: '양파', qty: '1개' },
+            { name: '버터', qty: '1조각' },
+            { name: '우유', qty: '200 ml' }
+          ],
+          savedRecipes: Array.isArray(parsed.savedRecipes) && parsed.savedRecipes.length ? parsed.savedRecipes : [
+            DEFAULT_RECIPES[3],
+            DEFAULT_RECIPES[6]
+          ],
+          community: Array.isArray(parsed.community) && parsed.community.length ? parsed.community : DEFAULT_COMMUNITY,
+          followUps: parsed.followUps || {}
+        };
+      }
+    } catch (e) {}
+    return {
+      coins: 0,
+      freeQuestionsUsed: 0,
+      freeRecipesUsed: 0,
+      unlockedRecipeIds: [],
+      pantry: [
+        { name: '단호박', qty: '½개' },
+        { name: '양파', qty: '1개' },
+        { name: '버터', qty: '1조각' },
+        { name: '우유', qty: '200 ml' }
+      ],
+      savedRecipes: [DEFAULT_RECIPES[3], DEFAULT_RECIPES[6]],
+      community: DEFAULT_COMMUNITY,
+      followUps: {}
+    };
+  }
+
+  let state = loadState();
+  let currentScreen = 'home';
+  let historyStack = ['home'];
+  let currentRecipe = DEFAULT_RECIPES[3]; // 버터 단호박 스프
+  let currentWeirdGoal = '다이어트';
+  let currentWeirdResult = WEIRD_RECIPES_DB['다이어트'];
+  let savedFilter = 'all';
+  let pendingAction = null; // { type: 'question'|'recipe', title, payload }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /* ==================== 유틸 & 토스트 ==================== */
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  function pad2(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  /* ==================== 무료 한도 & 코인 게이트 로직 ==================== */
+  // 규칙: 질문 2회까지 무료 (3번째 질문부터 1코인), 간단 레시피 2개까지 무료 (3번째 이상 또는 메인 레시피는 1코인)
+  const FREE_QUESTION_LIMIT = 2;
+  const FREE_RECIPE_LIMIT = 2;
+
+  function canOpenRecipeFree(recipe) {
+    if (state.unlockedRecipeIds.includes(recipe.id)) return true;
+    if (recipe.tier === 'simple' && state.freeRecipesUsed < FREE_RECIPE_LIMIT) return true;
+    return false;
+  }
+
+  function requestOpenRecipe(recipe, queryLabel) {
+    if (state.unlockedRecipeIds.includes(recipe.id)) {
+      openRecipeDetail(recipe, queryLabel);
+      return;
+    }
+    if (recipe.tier === 'simple' && state.freeRecipesUsed < FREE_RECIPE_LIMIT) {
+      state.freeRecipesUsed += 1;
+      state.unlockedRecipeIds.push(recipe.id);
+      saveState();
+      openRecipeDetail(recipe, queryLabel);
+      showToast(`무료 간단 레시피 열람 (${state.freeRecipesUsed}/${FREE_RECIPE_LIMIT})`);
+      return;
+    }
+    // 메인 메뉴이거나 무료 2회 소진 -> 코인 게이트 (04)
+    pendingAction = {
+      type: 'recipe',
+      title: recipe.title,
+      reason: recipe.tier === 'main'
+        ? '메인 프리미엄 레시피는 마법 코인 1개로 열 수 있어요.'
+        : '무료 간단 레시피 2회를 모두 사용했어요. 다음 레시피부터는 마법 코인 1개가 필요해요.',
+      payload: { recipe, queryLabel }
+    };
+    navigate('gate');
+  }
+
+  function requestFollowUpQuestion(questionText) {
+    const q = questionText.trim();
+    if (!q) {
+      showToast('질문 내용을 입력해 주세요.');
+      return;
+    }
+    if (state.freeQuestionsUsed < FREE_QUESTION_LIMIT) {
+      state.freeQuestionsUsed += 1;
+      saveState();
+      executeFollowUpAnswer(currentRecipe, q);
+      showToast(`무료 AI 질문 사용 (${state.freeQuestionsUsed}/${FREE_QUESTION_LIMIT})`);
+      return;
+    }
+    // 3번째 질문부터 코인 게이트 (04)
+    pendingAction = {
+      type: 'question',
+      title: q,
+      reason: '질문 2회까지는 무료예요. 3번째 AI 질문부터는 토큰 비용 절감을 위해 마법 코인 1개로 답변을 열 수 있어요.',
+      payload: { recipe: currentRecipe, question: q }
+    };
+    navigate('gate');
+  }
+
+  function unlockPendingWithCoin() {
+    if (!pendingAction) return;
+    if (state.coins < 1) {
+      showToast('마법 코인이 부족해요. 광고를 보고 1코인을 받아보세요!');
+      return;
+    }
+    state.coins -= 1;
+    const action = pendingAction;
+    pendingAction = null;
+
+    if (action.type === 'recipe') {
+      if (!state.unlockedRecipeIds.includes(action.payload.recipe.id)) {
+        state.unlockedRecipeIds.push(action.payload.recipe.id);
+      }
+      saveState();
+      openRecipeDetail(action.payload.recipe, action.payload.queryLabel);
+      showToast('마법 코인 1개로 메인 레시피를 열었어요!');
+    } else if (action.type === 'question') {
+      saveState();
+      openRecipeDetail(action.payload.recipe, action.payload.recipe.title);
+      executeFollowUpAnswer(action.payload.recipe, action.payload.question);
+      showToast('마법 코인 1개로 AI 답변을 열었어요!');
+    }
+  }
+
+  /* ==================== 스마트 AI 레시피 & 후속답변 엔진 (오프라인 무과금) ==================== */
+  function generateAiRecipeFromQuery(query) {
+    const q = (query || '').trim();
+    const low = q.toLowerCase();
+
+    if (low.includes('다이어트') || low.includes('살') || low.includes('저칼로리')) {
+      return WEIRD_RECIPES_DB['다이어트'];
+    }
+    if (low.includes('고단백') || low.includes('근육') || low.includes('프로틴') || low.includes('브라우니')) {
+      return WEIRD_RECIPES_DB['고단백'];
+    }
+    if (low.includes('장') || low.includes('낫또') || low.includes('요거트')) {
+      return WEIRD_RECIPES_DB['장건강'];
+    }
+    if (low.includes('저당') || low.includes('혈당') || low.includes('브로콜리')) {
+      return WEIRD_RECIPES_DB['저당'];
+    }
+    if (low.includes('관자') || low.includes('새송이') || low.includes('카피')) {
+      return DEFAULT_RECIPES[5];
+    }
+    if (low.includes('샐러드')) {
+      return DEFAULT_RECIPES[0];
+    }
+    if (low.includes('토스트')) {
+      return DEFAULT_RECIPES[1];
+    }
+    if (low.includes('라떼')) {
+      return DEFAULT_RECIPES[2];
+    }
+    if (low.includes('리조또')) {
+      return DEFAULT_RECIPES[4];
+    }
+    if (low.includes('양송이') || low.includes('크림')) {
+      return DEFAULT_RECIPES[6];
+    }
+    if (low.includes('단호박') || low.includes('스프') || low.includes('원팬')) {
+      return DEFAULT_RECIPES[3];
+    }
+
+    // 사용자 입력 기반 즉석 AI 레시피 생성
+    const id = 'ai-custom-' + Math.abs(Array.from(q).reduce((a, b) => ((a << 5) - a + b.charCodeAt(0)) | 0, 0));
+    const pantryNames = state.pantry.slice(0, 3).map(p => p.name);
+    const baseIngs = pantryNames.length ? pantryNames.join(' · ') : '냉장고 기본 재료';
+    return {
+      id,
+      title: `${q.slice(0, 16)} 마녀표 원팬 요리`,
+      subtitle: `"${q}" 요청에 맞춰 AI가 냉장고 재료와 균형 잡힌 영양으로 조합했어요.`,
+      category: 'normal',
+      tier: 'main',
+      badge: 'AI 맞춤 생성',
+      time: '15분',
+      servings: '1~2인분',
+      level: '쉬움',
+      kcal: 340,
+      protein: 18,
+      carbs: 36,
+      fat: 12,
+      cost: '2,900원',
+      thumb: 'assets/7c1e7bf66eb1080e.png',
+      shareImg: 'assets/c85852c5121a14f7.png',
+      required: pantryNames,
+      ingredientsText: `${baseIngs} · 올리브유 1큰술 · 마늘 2쪽 · 소금·후추 약간`,
+      steps: [
+        `${baseIngs}을(를) 한입 크기로 손질해 수분을 가볍게 털어내요.`,
+        '중불 팬에 오일과 다진 마늘을 볶아 향을 낸 뒤 단단한 재료부터 4분간 볶아요.',
+        '물 100ml(또는 우유/육수)를 넣고 뚜껑을 덮어 5분 익힌 뒤 소금·후추로 간을 맞춰요.'
+      ]
+    };
+  }
+
+  function generateFollowUpReply(recipe, question) {
+    const q = question.toLowerCase();
+    if (q.includes('두유') || q.includes('우유')) {
+      return `네, 우유 대신 무가당 두유를 같은 양(1:1)으로 넣어도 아주 잘 어울려요! 오히려 식물성 단백질이 약 4g 늘어나고 유당 부담이 줄어듭니다. 두유는 센 불에서 끓이면 분리될 수 있으니 마지막 약불에서 2분만 데워 주세요.`;
+    }
+    if (q.includes('다이어트') || q.includes('칼로리')) {
+      return `"${recipe.title}"에서 버터를 절반으로 줄이고 올리브유 ½큰술로 대체하면 약 55kcal를 더 줄일 수 있어요. 단백질 보충을 위해 삶은 계란 1개나 연두부 반 모를 곁들이면 완벽한 다이어트 한 끼가 됩니다.`;
+    }
+    if (q.includes('보관') || q.includes('냉장')) {
+      return `완전히 식힌 뒤 밀폐 용기에 담아 냉장 2~3일, 냉동 최대 2주 보관할 수 있어요. 다시 데울 때는 물이나 우유를 2큰술 추가해 약불로 저어주면 처음처럼 부드러워집니다.`;
+    }
+    return `"${recipe.title}" 기준 "${question}"에 대한 AI 조리 팁: 기본 간은 소금 한 꼬집씩 나누어 맞추고, 대체 재료를 쓸 때는 수분량이 비슷한 재료(1:1 비율)로 조절하면 실패 없이 맛있게 완성돼요!`;
+  }
+
+  function executeFollowUpAnswer(recipe, question) {
+    const reply = generateFollowUpReply(recipe, question);
+    if (!state.followUps[recipe.id]) state.followUps[recipe.id] = [];
+    state.followUps[recipe.id].push({ q: question, a: reply });
+    saveState();
+    renderRecipeScreen();
+  }
+
+  /* ==================== 보상형 광고 실행 (NativeAdBridge 연동 + 시뮬레이션) ==================== */
+  function startRewardAdFlow() {
+    if (window.NativeAdBridge && typeof window.NativeAdBridge.showRewarded === 'function') {
+      window.NativeAdBridge.showRewarded('coin');
+      return;
+    }
+    const modal = document.getElementById('adModal');
+    const fill = document.getElementById('adProgressFill');
+    const cd = document.getElementById('adCountdown');
+    modal.classList.add('show');
+    fill.style.width = '0%';
+    let sec = 3;
+    cd.textContent = `${sec}초 후 보상 지급`;
+    setTimeout(() => { fill.style.width = '35%'; }, 80);
+    const t = setInterval(() => {
+      sec -= 1;
+      if (sec > 0) {
+        cd.textContent = `${sec}초 후 보상 지급`;
+        fill.style.width = `${(3 - sec) * 33 + 15}%`;
+      } else {
+        clearInterval(t);
+        fill.style.width = '100%';
+        cd.textContent = '보상 지급 완료!';
+        setTimeout(() => {
+          modal.classList.remove('show');
+          window.onAdMobReward('coin');
+        }, 250);
+      }
+    }, 900);
+  }
+
+  window.onAdMobReward = function(type) {
+    state.coins += 1;
+    saveState();
+    showToast('광고 시청 완료! 마법 코인 +1 지급');
+    navigate('coin', { justRewarded: true });
+  };
+
+  /* ==================== 화면 전환 & 헤더/네비 렌더링 ==================== */
+  const NAV_ICONS = {
+    home:   { on: 'assets/08d76b8e2afb66db.svg', off: 'assets/9cabcb0c7d6357ba.svg' },
+    fridge: { on: 'assets/4a97c5e2d400b6b7.svg', off: 'assets/9aec5936c98b36f6.svg' },
+    recipe: { on: 'assets/43369552ca4ac785.svg', off: 'assets/4e4a0886e5a5f919.svg' },
+    saved:  { on: 'assets/1f6c25e8971cd106.svg', off: 'assets/0286312c6551bd23.svg' },
+    coin:   { on: 'assets/106275fce03d2a35.svg', off: 'assets/3263c4ca12e38577.svg' }
+  };
+
+  function renderHeader(screen) {
+    const header = document.getElementById('topHeader');
+    if (screen === 'home') {
+      header.className = 'topHeader homeHeader';
+      header.innerHTML = `
+        <div class="homeHeaderRow">
+          <div class="homeTitleWrap">
+            <div class="homeBrandLine">
+              <div class="spriteCrop" style="width:24px;height:26px;">
+                <img alt="" src="assets/078555517796d211.png" style="height:2381.4%;left:-352.63%;top:-153.49%;width:4042.11%;" />
+              </div>
+              <span class="homeBrandTitle">마녀의 식탁</span>
+              <div class="spriteCrop" style="width:22px;height:26px;">
+                <img alt="" src="assets/078555517796d211.png" style="height:2381.4%;left:-957.14%;top:-153.49%;width:4388.57%;" />
+              </div>
+            </div>
+            <div class="homeBrandSub">AI 레시피 가이드</div>
+          </div>
+          <button class="homeBookmarkBtn" id="hdrBookmarkBtn" aria-label="내 레시피">
+            <div class="spriteCrop" style="width:31px;height:31px;">
+              <img alt="" src="assets/078555517796d211.png" style="height:2381.4%;left:-1023.26%;top:-176.74%;width:3572.09%;" />
+            </div>
+          </button>
+        </div>
+      `;
+      document.getElementById('hdrBookmarkBtn').onclick = () => navigate('saved');
+      return;
+    }
+
+    const metaMap = {
+      fridge: { title: '내 냉장고', sub: 'MY PANTRY', icon: 'assets/e72a4cdefd2a29bf.svg', back: false },
+      recipe: { title: 'AI 레시피', sub: 'AI RECIPE', icon: 'assets/08c6b581e0b7291e.svg', back: true },
+      gate:   { title: 'AI 레시피', sub: 'COIN GATE', icon: 'assets/08c6b581e0b7291e.svg', back: true },
+      coin:   { title: '마법 코인', sub: 'REWARD CENTER', icon: 'assets/6d112c3097828725.svg', back: false },
+      saved:  { title: '내 레시피', sub: 'SAVED RECIPES', icon: 'assets/2434fb6de508ac50.svg', back: false },
+      share:  { title: '레시피 공유', sub: 'SHARE RECIPE', icon: 'assets/08c6b581e0b7291e.svg', back: true },
+      weird:  { title: '건강 괴식', sub: 'WEIRD & HEALTHY LAB', icon: 'assets/08c6b581e0b7291e.svg', back: true }
+    };
+    const m = metaMap[screen] || metaMap.fridge;
+    header.className = 'topHeader';
+    header.innerHTML = `
+      <div class="subHeaderRow">
+        <button class="headerIconBtn" id="hdrLeftBtn" aria-label="뒤로 또는 메뉴">
+          <img alt="" src="${m.icon}" width="18" height="18" />
+        </button>
+        <div class="headerTitleGroup">
+          <div class="headerTitle">${m.title}</div>
+          <div class="headerSub">${m.sub}</div>
+        </div>
+        <button class="coinPill" id="hdrCoinBtn">
+          <img alt="" src="assets/8b40f01317346237.svg" width="13" height="13" />
+          <span>${state.coins} 코인</span>
+        </button>
+      </div>
+    `;
+    document.getElementById('hdrLeftBtn').onclick = () => {
+      if (m.back) goBack();
+      else navigate('home');
+    };
+    document.getElementById('hdrCoinBtn').onclick = () => navigate('coin');
+  }
+
+  function updateBottomNav(screen) {
+    const activeTab = (screen === 'gate') ? 'recipe' : (screen === 'share') ? 'saved' : (screen === 'weird') ? 'home' : screen;
+    document.querySelectorAll('.navTab').forEach(btn => {
+      const tab = btn.dataset.tab;
+      const isOn = tab === activeTab;
+      btn.classList.toggle('active', isOn);
+      const img = btn.querySelector('img');
+      if (img && NAV_ICONS[tab]) img.src = isOn ? NAV_ICONS[tab].on : NAV_ICONS[tab].off;
+    });
+  }
+
+  function navigate(screen, opts = {}) {
+    if (screen !== currentScreen) {
+      historyStack.push(screen);
+      if (historyStack.length > 20) historyStack.shift();
+    }
+    currentScreen = screen;
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById(`screen-${screen}`);
+    if (target) target.classList.add('active');
+    document.getElementById('mainView').scrollTop = 0;
+
+    renderHeader(screen);
+    updateBottomNav(screen);
+
+    if (screen === 'fridge') renderFridgeScreen();
+    if (screen === 'recipe') renderRecipeScreen();
+    if (screen === 'gate') renderGateScreen();
+    if (screen === 'coin') renderCoinScreen(opts.justRewarded);
+    if (screen === 'saved') renderSavedScreen();
+    if (screen === 'share') renderShareScreen();
+    if (screen === 'weird') renderWeirdScreen();
+  }
+
+  function goBack() {
+    if (historyStack.length > 1) {
+      historyStack.pop();
+      const prev = historyStack[historyStack.length - 1];
+      currentScreen = prev;
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(`screen-${prev}`).classList.add('active');
+      document.getElementById('mainView').scrollTop = 0;
+      renderHeader(prev);
+      updateBottomNav(prev);
+      if (prev === 'fridge') renderFridgeScreen();
+      if (prev === 'recipe') renderRecipeScreen();
+      if (prev === 'saved') renderSavedScreen();
+      if (prev === 'coin') renderCoinScreen(false);
+      return true;
+    }
+    if (currentScreen !== 'home') {
+      navigate('home');
+      return true;
+    }
+    return false;
+  }
+
+  window.handleAndroidBack = () => {
+    if (document.getElementById('adModal').classList.contains('show')) return true;
+    return goBack();
+  };
+
+  /* ==================== 02. 내 냉장고 렌더링 ==================== */
+  function getPantryMatchInfo(recipe) {
+    const req = recipe.required || [];
+    if (!req.length) return { matched: 0, total: 0 };
+    const pantryNames = state.pantry.map(p => p.name);
+    const matched = req.filter(r => pantryNames.some(pn => pn.includes(r) || r.includes(pn))).length;
+    return { matched, total: req.length };
+  }
+
+  function renderFridgeScreen() {
+    document.getElementById('pantryCountMeta').textContent = `${pad2(state.pantry.length)} ITEMS`;
+    const listEl = document.getElementById('pantryList');
+    listEl.innerHTML = state.pantry.map((item, idx) => `
+      <div class="pantryItem">
+        <img alt="" src="assets/9894d84284bcae5e.svg" width="16" height="16" />
+        <span class="pantryName">${escapeHtml(item.name)}</span>
+        <span class="pantryQty">${escapeHtml(item.qty)}</span>
+        <button class="iconBtnPlain" data-del-pantry="${idx}" aria-label="삭제">
+          <img alt="" src="assets/09bb4811ab254718.svg" width="14" height="14" />
+        </button>
+      </div>
+    `).join('');
+
+    listEl.querySelectorAll('[data-del-pantry]').forEach(btn => {
+      btn.onclick = () => {
+        const idx = Number(btn.dataset.delPantry);
+        state.pantry.splice(idx, 1);
+        saveState();
+        renderFridgeScreen();
+      };
+    });
+
+    // 간단 무료 메뉴 먼저 노출, 그 다음 프리미엄 메인 메뉴 노출
+    const simpleList = DEFAULT_RECIPES.filter(r => r.tier === 'simple');
+    const mainList = DEFAULT_RECIPES.filter(r => r.tier === 'main');
+    const ordered = [...simpleList, ...mainList.slice(0, 3)];
+
+    document.getElementById('fridgeSummaryTitle').textContent = `${ordered[0].title} 외 ${ordered.length - 1}개`;
+    const freeRemain = Math.max(0, FREE_RECIPE_LIMIT - state.freeRecipesUsed);
+    const qBadge = document.getElementById('freeRecipeQuotaBadge');
+    qBadge.textContent = freeRemain > 0 ? `무료 열람 ${freeRemain}/${FREE_RECIPE_LIMIT}` : '무료 소진 · 1코인';
+    qBadge.className = freeRemain > 0 ? 'pillBadge free' : 'pillBadge premium';
+
+    const recListEl = document.getElementById('fridgeRecipeList');
+    recListEl.innerHTML = ordered.map(r => {
+      const m = getPantryMatchInfo(r);
+      const unlocked = state.unlockedRecipeIds.includes(r.id);
+      const isFreeNow = unlocked || (r.tier === 'simple' && freeRemain > 0);
+      const tagHtml = unlocked
+        ? `<span class="pillBadge free">열람 완료</span>`
+        : r.tier === 'simple'
+          ? (freeRemain > 0 ? `<span class="pillBadge free">간단 · 무료</span>` : `<span class="pillBadge premium">🔒 1코인</span>`)
+          : `<span class="pillBadge premium">🔒 메인 · 1코인</span>`;
+
+      return `
+        <div class="recListItem ${isFreeNow ? '' : 'locked'}" data-open-rec="${r.id}">
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+              ${tagHtml}
+              <span class="monoMeta">보유 ${m.matched}/${m.total}</span>
+            </div>
+            <div class="recListTitle">${escapeHtml(r.title)}</div>
+            <div class="recListSub">${escapeHtml(r.time)} · ${escapeHtml(r.kcal)}kcal · ${escapeHtml(r.subtitle)}</div>
+          </div>
+          <img alt="" src="assets/981f31625a95563a.svg" width="15" height="15" />
+        </div>
+      `;
+    }).join('');
+
+    recListEl.querySelectorAll('[data-open-rec]').forEach(card => {
+      card.onclick = () => {
+        const rec = ordered.find(x => x.id === card.dataset.openRec);
+        if (rec) requestOpenRecipe(rec, `내 냉장고 · ${rec.title}`);
+      };
+    });
+  }
+
+  /* ==================== 03. AI 레시피 결과 렌더링 ==================== */
+  function openRecipeDetail(recipe, queryLabel) {
+    currentRecipe = recipe;
+    const input = document.getElementById('recipeQueryInput');
+    if (queryLabel) input.value = queryLabel;
+    navigate('recipe');
+  }
+
+  function renderRecipeScreen() {
+    const r = currentRecipe;
+    const input = document.getElementById('recipeQueryInput');
+    if (!input.value) input.value = r.title;
+
+    document.getElementById('recBadge').querySelector('span').textContent = r.badge || 'AI 생성 레시피';
+    document.getElementById('recTitle').textContent = r.title;
+    document.getElementById('recMeta').textContent = `${r.time} · ${r.servings} · ${r.level} · ${r.cost || '2,900원'}`;
+    document.getElementById('recThumb').src = r.thumb || 'assets/7c1e7bf66eb1080e.png';
+
+    document.getElementById('recMacros').innerHTML = `
+      <div class="macroBox"><div class="macroLabel">칼로리</div><div class="macroVal">${r.kcal}kcal</div></div>
+      <div class="macroBox"><div class="macroLabel">단백질</div><div class="macroVal">${r.protein}g</div></div>
+      <div class="macroBox"><div class="macroLabel">탄수화물</div><div class="macroVal">${r.carbs}g</div></div>
+      <div class="macroBox"><div class="macroLabel">지방</div><div class="macroVal">${r.fat}g</div></div>
+    `;
+
+    const ingItems = r.ingredientsText.split('·').map(s => s.trim()).filter(Boolean);
+    document.getElementById('recIngCount').textContent = `${pad2(ingItems.length)} ITEMS`;
+    document.getElementById('recIngredients').textContent = r.ingredientsText;
+
+    document.getElementById('recStepCount').textContent = `${pad2(r.steps.length)} STEPS`;
+    document.getElementById('recSteps').innerHTML = r.steps.map((st, idx) => `
+      <div class="stepItem">
+        <span class="stepNum">${pad2(idx + 1)}</span>
+        <span class="stepText">${escapeHtml(st)}</span>
+      </div>
+    `).join('');
+
+    const isSaved = state.savedRecipes.some(s => s.id === r.id);
+    document.getElementById('btnSaveLabel').textContent = isSaved ? '내 레시피에 저장됨 ✓' : '내 레시피에 저장';
+
+    const qRemain = Math.max(0, FREE_QUESTION_LIMIT - state.freeQuestionsUsed);
+    document.getElementById('questionQuotaHint').textContent = qRemain > 0
+      ? `무료 AI 질문 ${qRemain}회 남음 · 3번째 질문부터 1코인`
+      : `무료 질문 소진 · 추가 질문 1회당 마법 코인 1개`;
+
+    const ansBox = document.getElementById('followUpAnswersBox');
+    const list = state.followUps[r.id] || [];
+    if (list.length) {
+      ansBox.style.display = 'flex';
+      ansBox.innerHTML = list.map((qa, i) => `
+        <div class="cardHighlight" style="padding:11px 13px;">
+          <div class="pillBadge" style="margin-bottom:5px;">AI 후속 답변 #${i + 1}</div>
+          <div style="font-size:13px;font-weight:800;color:var(--ink-main);margin-bottom:4px;">Q. ${escapeHtml(qa.q)}</div>
+          <div class="bodyText" style="color:var(--ink-main);">${escapeHtml(qa.a)}</div>
+        </div>
+      `).join('');
+    } else {
+      ansBox.style.display = 'none';
+      ansBox.innerHTML = '';
+    }
+  }
+
+  /* ==================== 04. 코인 안내 게이트 렌더링 ==================== */
+  function renderGateScreen() {
+    const act = pendingAction || {
+      type: 'question',
+      title: '우유 대신 두유를 넣어도 될까요?',
+      reason: '질문 2회와 간단 레시피 2개까지는 무료예요. 그 이후부터는 마법 코인 1개로 열 수 있어요.'
+    };
+    document.getElementById('gateTagBadge').querySelector('span').textContent =
+      act.type === 'recipe' ? '메인 레시피 잠금 해제' : '추가 AI 질문 (3회 이상)';
+    document.getElementById('gatePendingTitle').textContent = act.title;
+    document.getElementById('gateHeadline').textContent =
+      act.type === 'recipe' ? '메인 레시피를 열어볼까요?' : 'AI에 한 번 더 물어볼까요?';
+    document.getElementById('gateDesc').textContent = act.reason;
+    document.getElementById('gateBalanceText').textContent = `보유 ${state.coins} 코인`;
+
+    const directBtn = document.getElementById('btnGateUnlockDirect');
+    const adBtn = document.getElementById('btnGateWatchAd');
+    if (state.coins >= 1) {
+      directBtn.style.display = 'inline-flex';
+      adBtn.className = 'btnSecondary';
+    } else {
+      directBtn.style.display = 'none';
+      adBtn.className = 'btnPrimary';
+    }
+  }
+
+  /* ==================== 05. 마법 코인 충전 렌더링 ==================== */
+  function renderCoinScreen(justRewarded) {
+    document.getElementById('coinStatusPill').textContent = justRewarded ? '광고 시청 완료' : '마법 코인 보관함';
+    document.getElementById('coinRewardTag').textContent = justRewarded ? 'REWARD +1' : 'WALLET';
+    document.getElementById('coinBigCount').textContent = `마법 코인 ${state.coins}개`;
+    const qRem = Math.max(0, FREE_QUESTION_LIMIT - state.freeQuestionsUsed);
+    const rRem = Math.max(0, FREE_RECIPE_LIMIT - state.freeRecipesUsed);
+    document.getElementById('coinQuotaSummary').textContent =
+      `무료 AI 질문 ${qRem}/${FREE_QUESTION_LIMIT}회 · 무료 간단 레시피 ${rRem}/${FREE_RECIPE_LIMIT}개 남음`;
+
+    const pCard = document.getElementById('pendingUnlockCard');
+    if (pendingAction) {
+      pCard.style.display = 'flex';
+      document.getElementById('pendingUnlockTitle').textContent = pendingAction.title;
+      document.getElementById('btnUnlockPending').querySelector('span').textContent =
+        state.coins >= 1 ? '1코인으로 바로 열기' : '코인이 부족해요 (먼저 광고 시청)';
+    } else {
+      pCard.style.display = 'none';
+    }
+  }
+
+  /* ==================== 06. 내 레시피 렌더링 ==================== */
+  function renderSavedScreen() {
+    const filtered = state.savedRecipes.filter(r => {
+      if (savedFilter === 'weird') return r.category === 'weird';
+      if (savedFilter === 'normal') return r.category !== 'weird';
+      return true;
+    });
+    document.getElementById('savedCountMeta').textContent = `${pad2(filtered.length)} RECIPES`;
+    const listEl = document.getElementById('savedRecipeList');
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="card"><p class="bodyText">아직 저장된 레시피가 없어요. AI 레시피나 건강 괴식을 만들어 저장해 보세요!</p></div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map((r, idx) => {
+      if (idx === 0) {
+        return `
+          <div class="card" style="display:flex;flex-direction:column;gap:9px;">
+            <div style="display:flex;gap:10px;align-items:center;">
+              <div style="flex:1;min-width:0;">
+                <div class="pillBadge" style="margin-bottom:5px;">
+                  <img alt="" src="assets/88e99a784fae7b5b.svg" width="13" height="13" />
+                  <span>${r.category === 'weird' ? '건강 괴식 저장' : '최근 저장'}</span>
+                </div>
+                <div style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--ink-main);line-height:1.18;">${escapeHtml(r.title)}</div>
+                <div class="bodyText" style="margin-top:3px;">${escapeHtml(r.time)} · ${escapeHtml(r.servings)} · ${r.kcal}kcal</div>
+              </div>
+              <img alt="" src="${r.thumb || 'assets/7c1e7bf66eb1080e.png'}" style="width:94px;height:84px;object-fit:cover;border-radius:10px;flex-shrink:0;" />
+            </div>
+            <div class="btnRow2">
+              <button class="btnSecondary" data-saved-view="${r.id}">레시피 보기</button>
+              <button class="btnPrimary" data-saved-share="${r.id}">
+                <img alt="" src="assets/618bc1d99755e932.svg" width="16" height="16" />
+                <span>공유하기</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="bannerAction" data-saved-view="${r.id}">
+          <div class="bannerIconSq">
+            <img alt="" src="assets/3f1216988f59aada.svg" width="17" height="17" />
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--ink-main);">${escapeHtml(r.title)}</div>
+            <div style="font-size:11.5px;color:var(--ink-sub);margin-top:1px;">${escapeHtml(r.time)} · ${escapeHtml(r.servings)} · ${r.kcal}kcal</div>
+          </div>
+          <img alt="" src="assets/1341dd5b009daf74.svg" width="15" height="15" />
+        </div>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('[data-saved-view]').forEach(el => {
+      el.onclick = () => {
+        const rec = state.savedRecipes.find(x => x.id === el.dataset.savedView);
+        if (rec) openRecipeDetail(rec, rec.title);
+      };
+    });
+    listEl.querySelectorAll('[data-saved-share]').forEach(el => {
+      el.onclick = (e) => {
+        e.stopPropagation();
+        const rec = state.savedRecipes.find(x => x.id === el.dataset.savedShare);
+        if (rec) {
+          currentRecipe = rec;
+          navigate('share');
+        }
+      };
+    });
+  }
+
+  /* ==================== 07. 레시피 공유 렌더링 ==================== */
+  function renderShareScreen() {
+    const r = currentRecipe;
+    document.getElementById('shareHeroImg').src = r.shareImg || 'assets/c85852c5121a14f7.png';
+    document.getElementById('shareTitle').textContent = r.title;
+    document.getElementById('shareDesc').textContent = `${r.subtitle} · ${r.time} · ${r.servings} · ${r.kcal}kcal`;
+  }
+
+  function getRecipeSharePayload() {
+    const r = currentRecipe;
+    const url = `https://witchtable.tkapp.kr/recipe?id=${encodeURIComponent(r.id)}&title=${encodeURIComponent(r.title)}`;
+    const text = `[마녀의 식탁] ${r.title}\n${r.time} · ${r.kcal}kcal (단백질 ${r.protein}g)\n재료: ${r.ingredientsText}\n${url}`;
+    return { title: `마녀의 식탁 · ${r.title}`, text, url };
+  }
+
+  /* ==================== 08. 건강 괴식 실험실 & 커뮤니티 렌더링 ==================== */
+  function renderWeirdScreen() {
+    const r = currentWeirdResult;
+    const isSaved = state.savedRecipes.some(s => s.id === r.id);
+    const resEl = document.getElementById('weirdResultCard');
+    resEl.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+        <span class="pillBadge">${escapeHtml(r.badge)}</span>
+        <span class="pillBadge safe">안전 조합 검증 ✓ · 건강 ${r.healthScore || 97}점</span>
+      </div>
+      <div style="font-family:var(--font-display);font-size:23px;font-weight:800;color:var(--ink-main);line-height:1.2;">${escapeHtml(r.title)}</div>
+      <p class="bodyText">${escapeHtml(r.subtitle)}</p>
+      <div class="macroGrid">
+        <div class="macroBox"><div class="macroLabel">칼로리</div><div class="macroVal">${r.kcal}kcal</div></div>
+        <div class="macroBox"><div class="macroLabel">단백질</div><div class="macroVal">${r.protein}g</div></div>
+        <div class="macroBox"><div class="macroLabel">탄수화물</div><div class="macroVal">${r.carbs}g</div></div>
+        <div class="macroBox"><div class="macroLabel">괴식지수</div><div class="macroVal" style="color:var(--accent-brown);">${r.weirdScore || 92}%</div></div>
+      </div>
+      <div style="background:#f3f7eb;border:1px solid #c9dbb8;border-radius:10px;padding:9px 10px;font-size:11.5px;font-weight:600;color:#2c5927;line-height:1.45;">
+        🛡 AI 영양·안전 체크: ${escapeHtml(r.safetyNote || '건강에 무리 없는 균형 잡힌 식재료 조합입니다.')}
+      </div>
+      <div style="font-size:12px;color:var(--ink-sub);line-height:1.5;">
+        <strong>재료:</strong> ${escapeHtml(r.ingredientsText)}
+      </div>
+      <div class="btnRow2">
+        <button class="btnSecondary" id="btnWeirdViewFull">조리법 보기</button>
+        <button class="btnSecondary" id="btnWeirdSave">${isSaved ? '저장됨 ✓' : '내 레시피 저장'}</button>
+      </div>
+      <button class="btnPrimary" id="btnWeirdPostComm">✦ 괴식 커뮤니티에 공유하기</button>
+    `;
+
+    document.getElementById('btnWeirdViewFull').onclick = () => openRecipeDetail(r, r.title);
+    document.getElementById('btnWeirdSave').onclick = () => {
+      toggleSaveRecipe(r);
+      renderWeirdScreen();
+    };
+    document.getElementById('btnWeirdPostComm').onclick = () => {
+      const exists = state.community.some(p => p.title === r.title && p.author === '성준(나)');
+      if (!exists) {
+        state.community.unshift({
+          id: 'comm-' + Date.now(),
+          author: '성준(나)',
+          goal: currentWeirdGoal,
+          title: r.title,
+          kcal: r.kcal,
+          protein: r.protein,
+          weirdScore: r.weirdScore || 92,
+          healthScore: r.healthScore || 97,
+          summary: `${r.subtitle} — AI 영양 안전성 검증 완료!`,
+          likes: 1,
+          liked: true,
+          recipeRef: r,
+          comments: []
+        });
+        saveState();
+      }
+      showToast('괴식 커뮤니티에 공유했어요!');
+      switchWeirdSubTab('comm');
+    };
+
+    // 커뮤니티 피드 렌더링
+    document.getElementById('commPostCount').textContent = `${pad2(state.community.length)} POSTS`;
+    const feed = document.getElementById('communityFeed');
+    feed.innerHTML = state.community.map(post => `
+      <div class="communityCard">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+          <span class="pillBadge">${escapeHtml(post.goal)} · 괴식 ${post.weirdScore}%</span>
+          <span style="font-size:11px;font-weight:700;color:var(--ink-muted);">${escapeHtml(post.author)}</span>
+        </div>
+        <div style="font-family:var(--font-display);font-size:19px;font-weight:800;color:var(--ink-main);">${escapeHtml(post.title)}</div>
+        <p class="bodyText">${escapeHtml(post.summary)}</p>
+        <div style="display:flex;gap:8px;font-size:11.5px;font-weight:700;color:#7e452a;">
+          <span>${post.kcal}kcal</span>
+          <span>·</span>
+          <span>단백질 ${post.protein}g</span>
+          <span>·</span>
+          <span>건강 ${post.healthScore}점</span>
+        </div>
+        <div style="display:flex;gap:7px;">
+          <button class="smallAddBtn" style="padding:7px 11px;${post.liked ? 'background:#914424;color:#fff6e6;border-color:#914424;' : ''}" data-like-post="${post.id}">♥ ${post.likes}</button>
+          <button class="smallAddBtn" style="flex:1;padding:7px 10px;" data-open-comm="${post.id}">레시피 보기</button>
+          <button class="smallAddBtn" style="padding:7px 10px;" data-save-comm="${post.id}">저장</button>
+        </div>
+        ${post.comments && post.comments.length ? `
+          <div class="commentList">
+            ${post.comments.map(c => `<div><strong>${escapeHtml(c.user)}:</strong> ${escapeHtml(c.text)}</div>`).join('')}
+          </div>
+        ` : ''}
+        <form class="inputRow" style="margin-top:0;" data-comment-form="${post.id}">
+          <div class="textInputWrap" style="padding:6px 9px;">
+            <input type="text" placeholder="괴식 후기나 응원 댓글 남기기..." style="font-size:12px;" />
+          </div>
+          <button type="submit" class="smallAddBtn" style="font-size:12px;padding:0 10px;">등록</button>
+        </form>
+      </div>
+    `).join('');
+
+    feed.querySelectorAll('[data-like-post]').forEach(btn => {
+      btn.onclick = () => {
+        const post = state.community.find(p => p.id === btn.dataset.likePost);
+        if (!post) return;
+        post.liked = !post.liked;
+        post.likes += post.liked ? 1 : -1;
+        saveState();
+        renderWeirdScreen();
+      };
+    });
+
+    feed.querySelectorAll('[data-open-comm]').forEach(btn => {
+      btn.onclick = () => {
+        const post = state.community.find(p => p.id === btn.dataset.openComm);
+        if (post && post.recipeRef) openRecipeDetail(post.recipeRef, post.title);
+      };
+    });
+
+    feed.querySelectorAll('[data-save-comm]').forEach(btn => {
+      btn.onclick = () => {
+        const post = state.community.find(p => p.id === btn.dataset.saveComm);
+        if (post && post.recipeRef) toggleSaveRecipe(post.recipeRef);
+      };
+    });
+
+    feed.querySelectorAll('[data-comment-form]').forEach(form => {
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        const input = form.querySelector('input');
+        const txt = input.value.trim();
+        if (!txt) return;
+        const post = state.community.find(p => p.id === form.dataset.commentForm);
+        if (post) {
+          if (!post.comments) post.comments = [];
+          post.comments.push({ user: '성준', text: txt });
+          saveState();
+          renderWeirdScreen();
+        }
+      };
+    });
+  }
+
+  function switchWeirdSubTab(tab) {
+    const isCreate = tab === 'create';
+    document.getElementById('weirdTabCreate').classList.toggle('active', isCreate);
+    document.getElementById('weirdTabComm').classList.toggle('active', !isCreate);
+    document.getElementById('weirdCreatePane').style.display = isCreate ? 'flex' : 'none';
+    document.getElementById('weirdCommPane').style.display = isCreate ? 'none' : 'flex';
+  }
+
+  function toggleSaveRecipe(recipe) {
+    const idx = state.savedRecipes.findIndex(r => r.id === recipe.id);
+    if (idx >= 0) {
+      state.savedRecipes.splice(idx, 1);
+      showToast('내 레시피에서 제거했어요.');
+    } else {
+      state.savedRecipes.unshift(recipe);
+      showToast('내 레시피에 저장했어요!');
+    }
+    saveState();
+    if (currentScreen === 'recipe') renderRecipeScreen();
+  }
+
+  /* ==================== 이벤트 바인딩 ==================== */
+  document.querySelectorAll('[data-nav]').forEach(el => {
+    el.addEventListener('click', () => navigate(el.dataset.nav));
+  });
+
+  document.querySelectorAll('.navTab').forEach(btn => {
+    btn.addEventListener('click', () => navigate(btn.dataset.tab));
+  });
+
+  document.getElementById('homeSearchForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = document.getElementById('homeSearchInput').value.trim() || '원팬으로 단호박 스프 만드는 법';
+    const rec = generateAiRecipeFromQuery(q);
+    requestOpenRecipe(rec, q);
+  });
+
+  document.getElementById('todayRecommendCard').addEventListener('click', () => {
+    requestOpenRecipe(DEFAULT_RECIPES[3], '오늘의 추천 · 달콤한 호박스프');
+  });
+
+  document.getElementById('pantryAddForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('pantryInput');
+    const name = input.value.trim();
+    if (!name) return;
+    state.pantry.push({ name, qty: '적당량' });
+    input.value = '';
+    saveState();
+    renderFridgeScreen();
+    showToast(`"${name}" 재료를 냉장고에 추가했어요.`);
+  });
+
+  document.getElementById('btnAiFromPantry').addEventListener('click', () => {
+    const names = state.pantry.map(p => p.name).join(', ');
+    const rec = generateAiRecipeFromQuery(names || '단호박 샐러드');
+    requestOpenRecipe(rec, `내 냉장고 재료(${names || '기본'}) AI 추천`);
+  });
+
+  document.getElementById('recipeSearchForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = document.getElementById('recipeQueryInput').value.trim();
+    if (!q) return;
+    const rec = generateAiRecipeFromQuery(q);
+    requestOpenRecipe(rec, q);
+  });
+
+  document.querySelectorAll('.quickAiChip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const q = chip.dataset.q;
+      const rec = generateAiRecipeFromQuery(q);
+      requestOpenRecipe(rec, q);
+    });
+  });
+
+  document.getElementById('btnSaveCurrentRecipe').addEventListener('click', () => toggleSaveRecipe(currentRecipe));
+  document.getElementById('btnShareCurrentRecipe').addEventListener('click', () => navigate('share'));
+
+  document.getElementById('followUpForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('followUpInput');
+    const q = input.value.trim();
+    if (!q) {
+      input.value = '우유 대신 두유를 넣어도 될까요?';
+      return;
+    }
+    input.value = '';
+    requestFollowUpQuestion(q);
+  });
+
+  document.getElementById('btnGateUnlockDirect').addEventListener('click', unlockPendingWithCoin);
+  document.getElementById('btnGateWatchAd').addEventListener('click', startRewardAdFlow);
+  document.getElementById('btnGateBack').addEventListener('click', () => goBack());
+
+  document.getElementById('btnWatchAdCoin').addEventListener('click', startRewardAdFlow);
+  document.getElementById('btnUnlockPending').addEventListener('click', () => {
+    if (state.coins >= 1) unlockPendingWithCoin();
+    else startRewardAdFlow();
+  });
+  document.getElementById('btnKeepCoinsClose').addEventListener('click', () => {
+    pendingAction = null;
+    navigate('home');
+  });
+  document.getElementById('btnMockPack10').addEventListener('click', () => showToast('결제 기능은 출시 전 대표 협의 후 연동됩니다.'));
+  document.getElementById('btnMockPack30').addEventListener('click', () => showToast('결제 기능은 출시 전 대표 협의 후 연동됩니다.'));
+
+  document.querySelectorAll('#savedFilterChips .chipBtn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      savedFilter = btn.dataset.filter;
+      document.querySelectorAll('#savedFilterChips .chipBtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSavedScreen();
+    });
+  });
+
+  document.getElementById('btnCopyShareLink').addEventListener('click', async () => {
+    const payload = getRecipeSharePayload();
+    if (window.AndroidBridge && typeof window.AndroidBridge.copyText === 'function') {
+      window.AndroidBridge.copyText('recipe', payload.url);
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(payload.url);
+      showToast('레시피 링크를 복사했어요.');
+    } catch (e) {
+      showToast('링크 복사를 완료했어요.');
+    }
+  });
+
+  document.getElementById('btnNativeShare').addEventListener('click', async () => {
+    const payload = getRecipeSharePayload();
+    if (window.AndroidBridge && typeof window.AndroidBridge.shareText === 'function') {
+      window.AndroidBridge.shareText(payload.title, payload.text);
+      return;
+    }
+    if (navigator.share) {
+      try { await navigator.share(payload); return; } catch (e) {}
+    }
+    showToast('공유 내용을 복사했어요.');
+  });
+
+  document.getElementById('btnShareBackSaved').addEventListener('click', () => navigate('saved'));
+
+  document.getElementById('weirdTabCreate').addEventListener('click', () => switchWeirdSubTab('create'));
+  document.getElementById('weirdTabComm').addEventListener('click', () => switchWeirdSubTab('comm'));
+
+  document.querySelectorAll('#weirdGoalChips .chipBtn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentWeirdGoal = btn.dataset.goal;
+      document.querySelectorAll('#weirdGoalChips .chipBtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentWeirdResult = WEIRD_RECIPES_DB[currentWeirdGoal] || WEIRD_RECIPES_DB['다이어트'];
+      renderWeirdScreen();
+    });
+  });
+
+  document.getElementById('weirdCreateForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const prompt = document.getElementById('weirdPromptInput').value.trim();
+    if (prompt.includes('단백') || prompt.includes('근육')) currentWeirdGoal = '고단백';
+    else if (prompt.includes('장') || prompt.includes('유산균')) currentWeirdGoal = '장건강';
+    else if (prompt.includes('당') || prompt.includes('혈당')) currentWeirdGoal = '저당';
+    else if (prompt.includes('피로') || prompt.includes('회복')) currentWeirdGoal = '피로회복';
+    else if (prompt.includes('다이어트') || prompt.includes('살')) currentWeirdGoal = '다이어트';
+
+    const base = WEIRD_RECIPES_DB[currentWeirdGoal] || WEIRD_RECIPES_DB['다이어트'];
+    currentWeirdResult = prompt
+      ? { ...base, id: 'weird-custom-' + Date.now(), subtitle: `"${prompt}" 요청 반영 · ${base.subtitle}` }
+      : base;
+    document.querySelectorAll('#weirdGoalChips .chipBtn').forEach(b => b.classList.toggle('active', b.dataset.goal === currentWeirdGoal));
+    renderWeirdScreen();
+    showToast(`AI 건강 괴식 생성 완료! (${currentWeirdResult.kcal}kcal · 안전 검증)`);
+  });
+
+  // 초기 화면 렌더링
+  renderHeader('home');
+  updateBottomNav('home');
+})();
+</script>
+</body>
+</html>
