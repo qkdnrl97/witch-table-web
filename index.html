@@ -117,6 +117,29 @@
     color: #fff0da;
   }
 
+  .homeLangSelect {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    appearance: none;
+    -webkit-appearance: none;
+    background: rgba(255, 245, 232, 0.14);
+    border: 1px solid rgba(255, 223, 170, 0.36);
+    border-radius: 999px;
+    color: #fff5e7;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .homeLangSelect option {
+    background: #4a3436;
+    color: #fff5e7;
+  }
+
   .homeBookmarkBtn {
     position: absolute;
     right: 0;
@@ -1379,8 +1402,8 @@
           <img alt="마녀의 주방" src="assets/078555517796d211.png" style="height:300.29%;left:-3.92%;top:-38.12%;width:316.7%;" />
         </div>
         <div class="homeSpeech">
-          <div class="homeSpeechTitle">오늘은 뭐 만들어 먹을까요?</div>
-          <div class="homeSpeechSub">먹고 싶은 요리를 알려주면<br/>AI가 맛있는 레시피를 찾아드려요!</div>
+          <div id="homeSpeechTitle" class="homeSpeechTitle">오늘은 뭐 만들어 먹을까요?</div>
+          <div id="homeSpeechSub" class="homeSpeechSub">먹고 싶은 요리를 알려주면<br/>AI가 맛있는 레시피를 찾아드려요!</div>
         </div>
       </div>
 
@@ -1392,7 +1415,7 @@
           </div>
           <div class="homeSearchFields">
             <input id="homeSearchInput" class="homeSearchInput" type="text" placeholder="먹고 싶은 요리를 검색해보세요" />
-            <div class="homeSearchHint">예: 원팬 레시피, 다이어트 음식, 크림 파스타</div>
+            <div id="homeSearchHint" class="homeSearchHint">예: 원팬 레시피, 다이어트 음식, 크림 파스타</div>
           </div>
           <button type="submit" class="homeSearchSubmit" aria-label="레시피 검색">→</button>
         </form>
@@ -1403,7 +1426,7 @@
             <div class="spriteCrop" style="width:43px;height:37px;">
               <img alt="" src="assets/078555517796d211.png" style="height:2007.84%;left:-90.16%;top:-1141.18%;width:2518.03%;" />
             </div>
-            <div class="quickLabel">카피<br/>레시피</div>
+            <div id="qkLabelCopy" class="quickLabel">카피<br/>레시피</div>
           </button>
 
           <button class="quickCard" data-nav="weird">
@@ -1413,21 +1436,21 @@
               <img alt="" src="assets/d40b8c5922132bae.svg" style="left:10px;top:4px;width:23px;height:21px;" />
               <img alt="" src="assets/0adc0af0b56cccdb.svg" style="left:15px;top:13px;width:13px;height:7px;" />
             </div>
-            <div class="quickLabel">건강<br/>괴식</div>
+            <div id="qkLabelWeird" class="quickLabel">건강<br/>괴식</div>
           </button>
 
           <button class="quickCard" data-nav="fridge">
             <div class="spriteCrop" style="width:43px;height:37px;">
               <img alt="" src="assets/078555517796d211.png" style="height:2007.84%;left:-493.22%;top:-1141.18%;width:2603.39%;" />
             </div>
-            <div class="quickLabel">냉장고<br/>재료 관리</div>
+            <div id="qkLabelFridge" class="quickLabel">냉장고<br/>재료 관리</div>
           </button>
 
           <button class="quickCard" data-nav="saved">
             <div class="spriteCrop" style="width:43px;height:37px;">
               <img alt="" src="assets/078555517796d211.png" style="height:2007.84%;left:-689.83%;top:-1141.18%;width:2603.39%;" />
             </div>
-            <div class="quickLabel">내 레시피<br/>저장</div>
+            <div id="qkLabelSaved" class="quickLabel">내 레시피<br/>저장</div>
           </button>
         </div>
 
@@ -1441,13 +1464,13 @@
               <div class="spriteCrop" style="width:17px;height:17px;">
                 <img alt="" src="assets/078555517796d211.png" style="height:3303.23%;left:-209.68%;top:-2335.48%;width:4954.84%;" />
               </div>
-              <span>오늘의 추천 메뉴</span>
+              <span id="todayBadgeLabel">오늘의 추천 메뉴</span>
             </div>
             <span class="weatherPill">☀ 맑음 · 10°C</span>
           </div>
           <div class="todayTextBlock">
-            <div class="todayTitle">달콤한<br/>호박스프</div>
-            <div class="todayDesc">쌀쌀한 날씨에 딱!<br/>따뜻하고 부드러운 스프</div>
+            <div id="todayTitleLabel" class="todayTitle">달콤한<br/>호박스프</div>
+            <div id="todayDescLabel" class="todayDesc">쌀쌀한 날씨에 딱!<br/>따뜻하고 부드러운 스프</div>
           </div>
         </div>
 
@@ -1456,15 +1479,15 @@
           <button class="homeMiniBanner" data-nav="cart">
             <div class="miniIconBadge">🛒</div>
             <div>
-              <div class="miniTitle">장바구니</div>
+              <div id="homeCartBannerTitle" class="miniTitle">장바구니</div>
               <div id="homeCartBannerSub" class="miniSub">장볼 메뉴·재료 저장</div>
             </div>
           </button>
           <button class="homeMiniBanner" data-nav="coin">
             <div class="miniIconBadge">＋</div>
             <div>
-              <div class="miniTitle">마법 코인</div>
-              <div class="miniSub">광고 보고 1코인 받기</div>
+              <div id="homeCoinBannerTitle" class="miniTitle">마법 코인</div>
+              <div id="homeCoinBannerSub" class="miniSub">광고 보고 1코인 받기</div>
             </div>
           </button>
         </div>
@@ -2041,6 +2064,18 @@
           </div>
           <div class="toggleRow">
             <div>
+              <div style="font-size:13px;font-weight:700;color:var(--ink-main);">앱 언어 (IP 국가 자동 감지)</div>
+              <div id="myLangStatusSub" style="font-size:11px;color:var(--ink-sub);">접속 국가에 맞춰 자동 설정됩니다</div>
+            </div>
+            <select id="myLangSelect" style="border:1px solid var(--border-warm);background:#fff9ef;color:var(--ink-main);border-radius:8px;padding:5px 8px;font-size:12px;font-weight:700;">
+              <option value="ko">한국어 (KO)</option>
+              <option value="en">English (EN)</option>
+              <option value="ja">日本語 (JA)</option>
+              <option value="zh">中文 (ZH)</option>
+            </select>
+          </div>
+          <div class="toggleRow">
+            <div>
               <div style="font-size:13px;font-weight:700;color:var(--ink-main);">장바구니 담을 때 보유 재료 제외</div>
               <div style="font-size:11px;color:var(--ink-sub);">내 냉장고에 이미 있는 재료는 빼고 장바구니에 담아요</div>
             </div>
@@ -2165,23 +2200,23 @@
     <div class="navGrid">
       <button class="navTab active" data-tab="home">
         <div class="navIconPill"><img id="navIconHome" alt="" src="assets/08d76b8e2afb66db.svg" width="22" height="22" /></div>
-        <span class="navLabel">홈</span>
+        <span id="navLblHome" class="navLabel">홈</span>
       </button>
       <button class="navTab" data-tab="fridge">
         <div class="navIconPill"><img id="navIconFridge" alt="" src="assets/9aec5936c98b36f6.svg" width="22" height="22" /></div>
-        <span class="navLabel">내 재료</span>
+        <span id="navLblFridge" class="navLabel">내 재료</span>
       </button>
       <button class="navTab" data-tab="recipe">
         <div class="navIconPill"><img id="navIconRecipe" alt="" src="assets/4e4a0886e5a5f919.svg" width="22" height="22" /></div>
-        <span class="navLabel">레시피찾기</span>
+        <span id="navLblRecipe" class="navLabel">레시피찾기</span>
       </button>
       <button class="navTab" data-tab="saved">
         <div class="navIconPill"><img id="navIconSaved" alt="" src="assets/0286312c6551bd23.svg" width="22" height="22" /></div>
-        <span class="navLabel">내 레시피</span>
+        <span id="navLblSaved" class="navLabel">내 레시피</span>
       </button>
       <button class="navTab" data-tab="my">
         <div class="navIconPill"><img id="navIconMy" alt="" src="assets/3263c4ca12e38577.svg" width="22" height="22" /></div>
-        <span class="navLabel">MY</span>
+        <span id="navLblMy" class="navLabel">MY</span>
       </button>
     </div>
   </nav>
@@ -3163,6 +3198,205 @@
     my:     { on: 'assets/106275fce03d2a35.svg', off: 'assets/3263c4ca12e38577.svg' }
   };
 
+  /* ==================== IP 기반 자동 다국어 (KO / EN / JA / ZH) ==================== */
+  const WITCH_I18N = {
+    ko: {
+      brand: '마녀의 키친',
+      brandSub: 'AI 레시피 가이드',
+      speechTitle: '오늘은 뭐 만들어 먹을까요?',
+      speechSub: '먹고 싶은 요리를 알려주면<br/>AI가 맛있는 레시피를 찾아드려요!',
+      searchPh: '먹고 싶은 요리를 검색해보세요',
+      searchHint: '예: 원팬 레시피, 다이어트 음식, 크림 파스타',
+      qkCopy: '카피<br/>레시피',
+      qkWeird: '건강<br/>괴식',
+      qkFridge: '냉장고<br/>재료 관리',
+      qkSaved: '내 레시피<br/>저장',
+      todayBadge: '오늘의 추천 메뉴',
+      todayTitle: '달콤한<br/>호박스프',
+      todayDesc: '쌀쌀한 날씨에 딱!<br/>따뜻하고 부드러운 스프',
+      cartTitle: '장바구니',
+      cartSubEmpty: '장볼 메뉴·재료 저장',
+      cartSubCnt: (n) => `장볼 재료 ${n}개 대기 중`,
+      coinTitle: '마법 코인',
+      coinSub: '광고 보고 1코인 받기',
+      coinUnit: (n) => `${n} 코인`,
+      nav: { home: '홈', fridge: '내 재료', recipe: '레시피찾기', saved: '내 레시피', my: 'MY' },
+      headers: {
+        fridge: '내 냉장고', recipe: 'AI 레시피', gate: 'AI 레시피', coin: '마법 코인',
+        saved: '내 레시피', share: '레시피 공유', weird: '건강 괴식', copy: '카피 레시피',
+        cart: '장바구니', my: '마이페이지', sub: '마녀 PRO 구독'
+      }
+    },
+    en: {
+      brand: "Witch's Kitchen",
+      brandSub: 'AI Recipe Guide',
+      speechTitle: 'What shall we cook today?',
+      speechSub: 'Tell me what you crave and<br/>AI will craft a tasty recipe!',
+      searchPh: 'Search any dish you want to make',
+      searchHint: 'e.g. One-pan soup, diet bowl, cream pasta',
+      qkCopy: 'Copycat<br/>Recipes',
+      qkWeird: 'Healthy<br/>Weird',
+      qkFridge: 'My<br/>Fridge',
+      qkSaved: 'Saved<br/>Recipes',
+      todayBadge: "Today's Pick",
+      todayTitle: 'Sweet<br/>Pumpkin Soup',
+      todayDesc: 'Cozy & creamy one-pan<br/>soup for chilly days',
+      cartTitle: 'Shopping Cart',
+      cartSubEmpty: 'Save grocery items',
+      cartSubCnt: (n) => `${n} items to buy`,
+      coinTitle: 'Magic Coins',
+      coinSub: 'Watch ad for +1 coin',
+      coinUnit: (n) => `${n} Coins`,
+      nav: { home: 'Home', fridge: 'Fridge', recipe: 'Recipes', saved: 'Saved', my: 'MY' },
+      headers: {
+        fridge: 'My Fridge', recipe: 'AI Recipe', gate: 'Coin Gate', coin: 'Magic Coins',
+        saved: 'Saved Recipes', share: 'Share Recipe', weird: 'Healthy Weird Lab', copy: 'Copycat Recipes',
+        cart: 'Shopping Cart', my: 'My Page', sub: 'Witch PRO Plan'
+      }
+    },
+    ja: {
+      brand: '魔女のキッチン',
+      brandSub: 'AIレシピガイド',
+      speechTitle: '今日は何を作りましょうか？',
+      speechSub: '食べたい料理を教えてくれたら<br/>AIがおいしいレシピを提案します！',
+      searchPh: '作りたい料理を検索してみてください',
+      searchHint: '例: ワンパン料理、ダイエット食、クリームパスタ',
+      qkCopy: '再現<br/>レシピ',
+      qkWeird: '健康<br/>変わり種',
+      qkFridge: '冷蔵庫<br/>食材管理',
+      qkSaved: '保存した<br/>レシピ',
+      todayBadge: '今日のおすすめ',
+      todayTitle: '甘い<br/>カボチャスープ',
+      todayDesc: '肌寒い日にぴったり！<br/>あったか濃厚スープ',
+      cartTitle: '買い物かご',
+      cartSubEmpty: '買う食材をメモ保存',
+      cartSubCnt: (n) => `買い物待ち ${n}件`,
+      coinTitle: '魔法コイン',
+      coinSub: '広告視聴で+1コイン',
+      coinUnit: (n) => `${n} コイン`,
+      nav: { home: 'ホーム', fridge: '冷蔵庫', recipe: 'レシピ検索', saved: '保存済み', my: 'MY' },
+      headers: {
+        fridge: 'マイ冷蔵庫', recipe: 'AIレシピ', gate: 'コイン案内', coin: '魔法コイン',
+        saved: 'マイレシピ', share: 'レシピ共有', weird: '健康変わり種ラボ', copy: '再現レシピ',
+        cart: '買い物かご', my: 'マイページ', sub: '魔女PROプラン'
+      }
+    },
+    zh: {
+      brand: '魔女厨房',
+      brandSub: 'AI食谱指南',
+      speechTitle: '今天想做什么美食呢？',
+      speechSub: '告诉我你想吃的料理<br/>AI为你定制美味食谱！',
+      searchPh: '搜索你想做的料理',
+      searchHint: '例：一锅焖食谱、减脂餐、奶油意面',
+      qkCopy: '平替<br/>复刻',
+      qkWeird: '健康<br/>暗黑料理',
+      qkFridge: '冰箱<br/>食材管理',
+      qkSaved: '我的<br/>食谱收藏',
+      todayBadge: '今日推荐',
+      todayTitle: '香甜<br/>南瓜浓汤',
+      todayDesc: '微凉天气绝配！<br/>温暖顺滑一锅出',
+      cartTitle: '购物清单',
+      cartSubEmpty: '保存待买食材与菜单',
+      cartSubCnt: (n) => `待买食材 ${n}项`,
+      coinTitle: '魔法金币',
+      coinSub: '看广告领+1金币',
+      coinUnit: (n) => `${n} 金币`,
+      nav: { home: '首页', fridge: '冰箱', recipe: '找食谱', saved: '收藏', my: 'MY' },
+      headers: {
+        fridge: '我的冰箱', recipe: 'AI食谱', gate: '金币解锁', coin: '魔法金币',
+        saved: '我的食谱', share: '分享食谱', weird: '健康暗黑实验室', copy: '平替复刻食谱',
+        cart: '购物清单', my: '个人中心', sub: '魔女PRO订阅'
+      }
+    }
+  };
+
+  function detectWitchBrowserLang() {
+    const n = (navigator.language || 'ko').toLowerCase();
+    if (n.startsWith('ko')) return 'ko';
+    if (n.startsWith('ja')) return 'ja';
+    if (n.startsWith('zh')) return 'zh';
+    return 'en';
+  }
+
+  let witchLang = localStorage.getItem('witch_lang_manual') || detectWitchBrowserLang();
+  if (!WITCH_I18N[witchLang]) witchLang = 'ko';
+  let detectedIpCountry = '';
+
+  function wt() { return WITCH_I18N[witchLang] || WITCH_I18N.ko; }
+
+  function applyWitchLanguage() {
+    const t = wt();
+    document.documentElement.lang = witchLang;
+    document.title = t.brand;
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    const setHtml = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v; };
+
+    setTxt('homeSpeechTitle', t.speechTitle);
+    setHtml('homeSpeechSub', t.speechSub);
+    const sInp = document.getElementById('homeSearchInput');
+    if (sInp) sInp.placeholder = t.searchPh;
+    setTxt('homeSearchHint', t.searchHint);
+    setHtml('qkLabelCopy', t.qkCopy);
+    setHtml('qkLabelWeird', t.qkWeird);
+    setHtml('qkLabelFridge', t.qkFridge);
+    setHtml('qkLabelSaved', t.qkSaved);
+    setTxt('todayBadgeLabel', t.todayBadge);
+    setHtml('todayTitleLabel', t.todayTitle);
+    setHtml('todayDescLabel', t.todayDesc);
+    setTxt('homeCartBannerTitle', t.cartTitle);
+    setTxt('homeCoinBannerTitle', t.coinTitle);
+    setTxt('homeCoinBannerSub', t.coinSub);
+    setTxt('navLblHome', t.nav.home);
+    setTxt('navLblFridge', t.nav.fridge);
+    setTxt('navLblRecipe', t.nav.recipe);
+    setTxt('navLblSaved', t.nav.saved);
+    setTxt('navLblMy', t.nav.my);
+
+    const mySel = document.getElementById('myLangSelect');
+    if (mySel) mySel.value = witchLang;
+    const mySt = document.getElementById('myLangStatusSub');
+    if (mySt) {
+      mySt.textContent = localStorage.getItem('witch_lang_manual')
+        ? `수동 선택됨${detectedIpCountry ? ` (IP 국가: ${detectedIpCountry})` : ''}`
+        : (detectedIpCountry ? `IP 국가 자동 감지: ${detectedIpCountry}` : '접속 국가 IP 기준으로 자동 설정됩니다');
+    }
+
+    updateHomeCartBadge();
+    renderHeader(currentScreen);
+  }
+
+  async function detectWitchLangByIp() {
+    const mapCountry = (cc) => {
+      const c = String(cc || '').toUpperCase();
+      if (c === 'KR') return 'ko';
+      if (c === 'JP') return 'ja';
+      if (['CN', 'TW', 'HK', 'MO', 'SG'].includes(c)) return 'zh';
+      return c ? 'en' : null;
+    };
+    const fetchWithTimeout = async (url) => {
+      const ctrl = new AbortController();
+      const id = setTimeout(() => ctrl.abort(), 2200);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (e) { return null; }
+      finally { clearTimeout(id); }
+    };
+    let data = await fetchWithTimeout('https://get.geojs.io/v1/ip/country.json');
+    let cc = data && data.country;
+    if (!cc) {
+      data = await fetchWithTimeout('https://ipwho.is/');
+      cc = data && data.country_code;
+    }
+    if (cc) detectedIpCountry = String(cc).toUpperCase();
+    const detected = mapCountry(cc);
+    if (detected && !localStorage.getItem('witch_lang_manual')) {
+      witchLang = detected;
+    }
+    applyWitchLanguage();
+  }
+
   function applySettings() {
     const shell = document.getElementById('appShell');
     if (shell) shell.classList.toggle('largeText', Boolean(state.profile.settings.largeText));
@@ -3172,12 +3406,14 @@
   function updateHomeCartBadge() {
     const el = document.getElementById('homeCartBannerSub');
     if (!el) return;
+    const t = wt();
     const remain = state.cart.filter(x => !x.checked).length;
-    el.textContent = remain > 0 ? `장볼 재료 ${remain}개 대기 중` : '장볼 메뉴·재료 저장';
+    el.textContent = remain > 0 ? t.cartSubCnt(remain) : t.cartSubEmpty;
   }
 
   function renderHeader(screen) {
     const header = document.getElementById('topHeader');
+    const t = wt();
     if (screen === 'home') {
       header.className = 'topHeader homeHeader';
       header.innerHTML = `
@@ -3187,30 +3423,44 @@
               <div class="spriteCrop" style="width:24px;height:26px;">
                 <img alt="" src="assets/078555517796d211.png" style="height:2381.4%;left:-352.63%;top:-153.49%;width:4042.11%;" />
               </div>
-              <span class="homeBrandTitle">마녀의 키친</span>
+              <span class="homeBrandTitle">${t.brand}</span>
               <div class="spriteCrop" style="width:22px;height:26px;">
                 <img alt="" src="assets/078555517796d211.png" style="height:2381.4%;left:-957.14%;top:-153.49%;width:4388.57%;" />
               </div>
             </div>
-            <div class="homeBrandSub">AI 레시피 가이드</div>
+            <div class="homeBrandSub">${t.brandSub}</div>
           </div>
+          <select id="homeLangSelect" class="homeLangSelect" aria-label="Language">
+            <option value="ko" ${witchLang === 'ko' ? 'selected' : ''}>🌐 KO</option>
+            <option value="en" ${witchLang === 'en' ? 'selected' : ''}>🌐 EN</option>
+            <option value="ja" ${witchLang === 'ja' ? 'selected' : ''}>🌐 JA</option>
+            <option value="zh" ${witchLang === 'zh' ? 'selected' : ''}>🌐 ZH</option>
+          </select>
         </div>
       `;
+      const sel = document.getElementById('homeLangSelect');
+      if (sel) {
+        sel.onchange = () => {
+          witchLang = sel.value;
+          localStorage.setItem('witch_lang_manual', witchLang);
+          applyWitchLanguage();
+        };
+      }
       return;
     }
 
     const metaMap = {
-      fridge: { title: '내 냉장고', sub: 'MY PANTRY', icon: 'assets/e72a4cdefd2a29bf.svg', back: false },
-      recipe: { title: 'AI 레시피', sub: 'AI RECIPE', icon: 'assets/08c6b581e0b7291e.svg', back: true },
-      gate:   { title: 'AI 레시피', sub: 'COIN GATE', icon: 'assets/08c6b581e0b7291e.svg', back: true },
-      coin:   { title: '마법 코인', sub: 'REWARD CENTER', icon: 'assets/08c6b581e0b7291e.svg', back: true },
-      saved:  { title: '내 레시피', sub: 'SAVED RECIPES', icon: 'assets/2434fb6de508ac50.svg', back: false },
-      share:  { title: '레시피 공유', sub: 'SHARE RECIPE', icon: 'assets/08c6b581e0b7291e.svg', back: true },
-      weird:  { title: '건강 괴식', sub: 'WEIRD & HEALTHY LAB', icon: 'assets/08c6b581e0b7291e.svg', back: true },
-      copy:   { title: '카피 레시피', sub: 'COPYCAT KITCHEN', icon: 'assets/08c6b581e0b7291e.svg', back: true },
-      cart:   { title: '장바구니', sub: 'SHOPPING CART', icon: 'assets/08c6b581e0b7291e.svg', back: true },
-      my:     { title: '마이페이지', sub: 'MY KITCHEN', icon: 'assets/6d112c3097828725.svg', back: false },
-      sub:    { title: '마녀 PRO 구독', sub: 'SUBSCRIPTION & ILLUSTRATION', icon: 'assets/08c6b581e0b7291e.svg', back: true }
+      fridge: { title: t.headers.fridge, sub: 'MY PANTRY', icon: 'assets/e72a4cdefd2a29bf.svg', back: false },
+      recipe: { title: t.headers.recipe, sub: 'AI RECIPE', icon: 'assets/08c6b581e0b7291e.svg', back: true },
+      gate:   { title: t.headers.gate, sub: 'COIN GATE', icon: 'assets/08c6b581e0b7291e.svg', back: true },
+      coin:   { title: t.headers.coin, sub: 'REWARD CENTER', icon: 'assets/08c6b581e0b7291e.svg', back: true },
+      saved:  { title: t.headers.saved, sub: 'SAVED RECIPES', icon: 'assets/2434fb6de508ac50.svg', back: false },
+      share:  { title: t.headers.share, sub: 'SHARE RECIPE', icon: 'assets/08c6b581e0b7291e.svg', back: true },
+      weird:  { title: t.headers.weird, sub: 'WEIRD & HEALTHY LAB', icon: 'assets/08c6b581e0b7291e.svg', back: true },
+      copy:   { title: t.headers.copy, sub: 'COPYCAT KITCHEN', icon: 'assets/08c6b581e0b7291e.svg', back: true },
+      cart:   { title: t.headers.cart, sub: 'SHOPPING CART', icon: 'assets/08c6b581e0b7291e.svg', back: true },
+      my:     { title: t.headers.my, sub: 'MY KITCHEN', icon: 'assets/6d112c3097828725.svg', back: false },
+      sub:    { title: t.headers.sub, sub: 'SUBSCRIPTION & ILLUSTRATION', icon: 'assets/08c6b581e0b7291e.svg', back: true }
     };
     const m = metaMap[screen] || metaMap.fridge;
     header.className = 'topHeader';
@@ -3225,7 +3475,7 @@
         </div>
         <button class="coinPill" id="hdrCoinBtn">
           <img alt="" src="assets/8b40f01317346237.svg" width="13" height="13" />
-          <span>${isProSubscriber() ? 'PRO ✨' : state.coins + ' 코인'}</span>
+          <span>${isProSubscriber() ? 'PRO ✨' : t.coinUnit(state.coins)}</span>
         </button>
       </div>
     `;
@@ -4477,6 +4727,13 @@
     });
   });
 
+  document.getElementById('myLangSelect').addEventListener('change', (e) => {
+    witchLang = e.target.value;
+    localStorage.setItem('witch_lang_manual', witchLang);
+    applyWitchLanguage();
+    showToast(`언어가 변경되었습니다 (${witchLang.toUpperCase()})`);
+  });
+
   document.getElementById('toggleExcludePantry').addEventListener('click', () => {
     state.profile.settings.excludePantryOnCart = !state.profile.settings.excludePantryOnCart;
     saveState();
@@ -4629,9 +4886,10 @@
 
   // 초기 화면 렌더링
   applySettings();
-  renderHeader('home');
+  applyWitchLanguage();
   updateBottomNav('home');
   checkSharedRecipeParam();
+  detectWitchLangByIp();
 })();
 </script>
 </body>
